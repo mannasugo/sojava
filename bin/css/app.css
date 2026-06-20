@@ -549,6 +549,8 @@ p > span + span {margin-right: 4px; opacity: .45}
 
 #fiatSlot .FV {display: none}
 
+#yield:hover {text-decoration: underline;}
+
 @media (min-width: 600px) {
 
   #mugs {justify-content: center;}

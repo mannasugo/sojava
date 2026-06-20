@@ -8,7 +8,7 @@ const { createHash } = require(`crypto`);
 
 const HR = require(`request`);
 
-const Mail = require(`nodemailer`);
+//const Mail = require(`nodemailer`);
 
 const INTASEND = require('intasend-node');
 
@@ -125,7 +125,7 @@ class Tools {
 
     return Hold[1];
   }
-
+/**
   mailto (Arg) {
 
     async function mailto (Arg) {
@@ -151,7 +151,7 @@ class Tools {
 
     mailto(Arg);
   } 
-
+**/
   plotXY (Arg) {
 
     let PlotXY = [];

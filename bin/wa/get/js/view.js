@@ -820,7 +820,7 @@ let Models = {
     SVG[12] = [`line`, {x1: 0, x2: 8, y1: `${102.5 - (Tools.yScale([.75*Vols[0], Vols[0]])[0]*100)/Vols[0]}%`, y2: `${102.5 - (Tools.yScale([.75*Vols[0], Vols[0]])[0]*100)/Vols[0]}%`, stroke: `#fff`, [`stroke-dasharray`]: 0, [`stroke-width`]: 1}];
             
     return [
-      `main`, {id: `plot`, class: `_tY0`, style: {background: `#000`, color: `#fff`, height: `${100}%`}}, 
+      `main`, {id: `plot`, class: `_tY0`, style: {background: `#000`, color: `#fff`, [`font-family`]: `aspg`, height: `${100}%`}}, 
         [[`div`, {style: {background: `#000`, [`border-bottom`]: `${1}px solid #353535`, height: `${40}px`, padding: `${0}px ${12}px`, width: `${100}%`}}, 
           [[`div`, {class: `_gxM _geQ`}, 
             [[`a`, {href: `/`, class: `202411161551`, style: {color: `#6bc679`, [`font-family`]: `aspg`, [`font-size`]: `15px`, [`font-weight`]: 600}}, 
@@ -828,7 +828,12 @@ let Models = {
             [`div`, {class: `_eYG`, style: {[`brder-left`]: `${1}px solid #353535`, height: `${100}%`}}, 
               [[`span`, {style: {[`font-family`]: ``, [`font-size`]: `${12}px`, [`font-weight`]: 300}}, ``]]], 
             [`div`, {class: `_gZz`, style: {[`font-size`]: `${12}px`}}, 
-              (!Clients.mug)? [[`a`, {id: `modalMug`, href: `javascript:;`, style: {[`align-content`]: `center`, background: `#6bc679`, color: `#000`, display: `inline-grid`, [`font-family`]: `insvg`, [`font-weight`]: 300, [`font-size`]: `${10.88}px`, padding: `${2}px ${16}px`, [`text-align`]: `center`}}, `SIGN IN`]]: []]]]]],
+              [[`a`, {id: `yield`, href: `/earn`, style: {background: `#00ff001a`, [`border-radius`]: `${16}px`, color: `#6bc679`, [`font-family`]: `aspg`, [`font-size`]: `${9.88}px`, padding: `${0} ${16}px`}}, `earn`], 
+                (!Clients.mug)? [`a`, {id: `modalMug`, href: `javascript:;`, style: {[`align-content`]: `center`, [`margin-left`]: `${12}px`}}, 
+                  [[`svg`, {viewbox: `0 0 24 24`, style: {display: `flex`, height: `${20}px`, width: `${20}px`}}, 
+                    [[`circle`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 1, cx: 12, cy: 12, r: 10}], 
+                    [`circle`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 1, cx: 12, cy: 10, r: 3}],
+                    [`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 1, d: `M4.5,18 A3,1 1 1,1 19.5,18`}]]]]]: []]]]]]],
         [`div`, {id: `collapsible`, style: {[`boder-bottom`]: `${1}px solid #353535`, width: `${100}%`}}, 
           [[`div`, {id: `faves`, class: `_gxM _geQ`, style: {[`border-bottom`]: `${1}px solid #353535`, cursor: `grab`, [`font-size`]: `${11}px`}}, this.faveplots()]]], 
         [`section`, {class: `_gxM`, style: {height: `${100}%`, width: `${100}%`}}, 

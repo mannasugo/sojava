@@ -44,8 +44,13 @@ class Route {
           Clients.plot = Tools.coats(Plot)
         });
 
-        /*if (Clients.plot)*/ window.location = `/trade/EUR_USD`;
+        /*if (Clients.plot)*/ window.location = `/trade/USD_NOK`;
       });
+    }
+
+    if (State.length === 4 && State[3] === `earn`) {
+
+      
     }
 
     else if (this.State[3] === `trade`) {
