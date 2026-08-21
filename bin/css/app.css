@@ -1,6 +1,4 @@
-* {
-  box-sizing: border-box;
-}
+* {box-sizing: border-box;}
 
 @font-face {
   font-family: 'insvg';
@@ -101,7 +99,7 @@ body {
 
 #app {
   z-index: 0;
-  /*background: #000000eb;*/
+  /* background: #000000eb; */
 }
 
 ._xC2 {

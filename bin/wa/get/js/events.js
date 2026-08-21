@@ -79,7 +79,7 @@ class Event {
 
     this.listen([document.querySelector(`#modalWallet`), `click`, S => {
 
-      let Obj = this.getSource(S).parentNode.querySelector(`div`);
+      let Obj = document.querySelector(`#modalWallet`).parentNode.querySelector(`div`);
 
       Obj.style.display = (Obj.style.display === `flex`)? `none`: `flex`;
 
