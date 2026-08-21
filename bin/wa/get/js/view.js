@@ -803,7 +803,7 @@ let Models = {
 
             if (Clients.plotXSplit === `1D` && new Date(K[0]).getDate() === 1) {
 
-                SVG[7].push([`text`, {x: (i*7.12) + Split.tox, y: 17, fill: `#fff`, style: {[`font-family`]: `aspg`, [`font-size`]: `${10.88}px`, [`letter-spacing`]: `${.25}px`}}, Tools.formatplanex([K[0], Split.abs, Split.sub])]);
+                SVG[7].push([`text`, {x: (i*7.12) + Split.tox, y: 17, fill: `#fff`, style: {[`font-family`]: `aspg`, [`font-size`]: `${9.88}px`, [`letter-spacing`]: `${.25}px`}}, Tools.formatplanex([K[0], Split.abs, Split.sub])]);
 
                 SVG[0].push([`line`, {x1: i*7.12, y1: 0, x2: i*7.12, y2: 1000, stroke: `#1e1e1e`, [`stroke-dasharray`]: 0, [`stroke-width`]: 1}]);
             }
@@ -854,15 +854,18 @@ let Models = {
                   [`div`, {id: `splits`, style: {background: `#000`, [`border-bottom`]: `${1}px solid #353535`, [`border-left`]: `${1}px solid #353535`, [`border-right`]: `${1}px solid #353535`, display: `none`, position: `absolute`, [`text-align`]: `center`, top: `${36}px`, width: `${100}%`, [`z-index`]: 16}}, DOM.split]]], 
                 [`div`, {class: `_eYG`, style: {[`border-left`]: `${1}px solid #353535`}}],
                 [`div`, {class: `_gZz`, style: {height: `${100}%`}}, 
-                  [[`div`, {id: `XAC`, class: `_gxM`, style: {[`border-left`]: `${1}px solid #353535`, height: `${100}%`}}, 
+                  [[`div`, {id: ``, class: `_gxM _geQ` , style: {[`border-left`]: `${1}px solid #353535`, height: `${100}%`, [`justify-content`]: `center`, [`max-width`]: `${30}px`}},
+                    [[`svg`, {viewbox: `0 0 24 24`, style: {height: `${13}px`, [`margin`]: `${2}px`, [`width`]: `${13}px`}}, 
+                      [[`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 1, d: `M14 4 4 4 4 20 20 20 20 10 M12 12 23 1 M16 1 23 1 23 8`}]]]]],
+                  [`div`, {id: `XAC`, class: `_gxM`, style: {[`border-left`]: `${1}px solid #353535`, height: `${100}%`}}, 
                     [[`a`, {id: `modalSwap`, href: `javascript:;`, class: `v202501181301`, style: {[`align-self`]: `center`, height: `${17}px`, margin: `0 ${12}px`, width: `${17}px`}}], 
                     [`div`, {style: {background: `#000`, [`border`]: `${1}px solid #353535`, display: `none`, [`font-family`]: `qb`, [`font-size`]: `${10.88}px`, position: `absolute`, right: `${-1}px`, top: `${36}px`, width: `${360}px`, [`z-index`]: 54}}]]], 
                   [`div`, {class: `_gxM`, style: {[`border-left`]: `${1}px solid #353535`, height: `${100}%`}}, 
                     [[`a`, {id: `modalWallet`, href: `javascript:;`, class: `_gxM _geQ`, style: {[`align-self`]: `center`, display: `flex`, hight: `${24}px`, margin: `${6}px ${12}px`, wdth: `${24}px`}}, 
-                      [[`span`, {style: {color: `#fff`}}, `Deposit`],
+                      [[`span`, {style: {color: `#fff`, [`font-size`]: `${9.88}px`, [`text-transform`]: `uppercase`}}, `Deposit`],
                       [`svg`, {viewbox: `0 0 24 24`, style: {height: `${10}px`, [`margin-left`]: `${4}px`, width: `${10}px`}}, 
                         [[`path`, {fill: `none`, stroke: `#6BC679`, [`stroke-width`]: 2, d: `M12 0 12 22 M3 22 21 22 M4 12 12 22 20 12`}]]]]], 
-                                                [`div`, {style: {background: `#000`, [`border`]: `${1}px solid #353535`, display: `none`, [`font-family`]: `insvg`, [`font-size`]: `${10.88}px`, position: `absolute`, right: `${-1}px`, top: `${36}px`, width: `${360}px`, [`z-index`]: 54}}, [this.inputWallet(Arg)]]]]]]]]]],
+                            [`div`, {style: {background: `#000`, [`border`]: `${1}px solid #353535`, display: `none`, [`font-family`]: `insvg`, [`font-size`]: `${10.88}px`, position: `absolute`, right: `${-1}px`, top: `${36}px`, width: `${360}px`, [`z-index`]: 54}}, [this.inputWallet(Arg)]]]]]]]]]],
                     [`div`, {id: `mutiple3`, style: {background: `#000`, [`border`]: `${1}px solid #353535`, [`border-left`]: 0, [`border-top`]: 0, display: `none`, position: `absolute`, top: `${38}px`, [`max-width`]: `${400}px`, width: `${100}%`, [`z-index`]: 16}}, 
                         [
                             [`div`, {style: {[`border-bottom`]: `${1}px solid #353535`, padding: `${12}px ${12}px ${0}`}}, 
@@ -941,14 +944,14 @@ let Models = {
                                                     [`g`, {class: `g`}, [SVG[12]]],
                                                     [`path`, {id: `floatVol-`, stroke: `#fff`, d: ``}],
                                                     [`text`, {id: `floatVol`, fill: `#fff`, x: 20, y: ``, [`font-family`]: `intext`, [`font-size`]: `${11.88}px`, [`letter-spacing`]: `${.25}px`}, ``]]]]],
-                                        [`div`, {style: {background: `#000000D9`, [`font-family`]: `intext`, [`font-size`]: `${10.88}px`, [`line-height`]: `${12}px`, margin: `${4}px`, padding: `${4}px`, position: `absolute`, top: 0}}, 
-                                            [[`div`, {class: `_gxM _geQ`}, 
+                                        [`div`, {style: {background: `#000000D9`, [`font-family`]: `intext`, [`font-size`]: `${9.88}px`, [`line-height`]: `${12}px`, margin: `${4}px`, padding: `${4}px`, position: `absolute`, top: 0}}, 
+                                          [[`div`, {class: `_gxM _geQ`, style: {[`font-family`]: `aspg`}}, 
                                                 [
-                                                    [`span`, {style: {[`font-family`]: `qb`}}, `Volume`],
-                                                    [`span`, {style: {[`font-family`]: `qb`, [`margin-left`]: `${8}px`}}, `(base, 15)`],
-                                                    [`span`, {id: `volbase`, style: {[`font-family`]: `qb`, [`margin-left`]: `${8}px`}}, `${Arg.XY[0][3]}`],
-                                                    [`span`, {style: {[`font-family`]: `qb`, [`margin-left`]: `${8}px`}}, `0`],
-                                                    [`span`, {style: {[`font-family`]: `qb`, [`font-size`]: `${10.88}px`, [`margin-left`]: `${8}px`}}, Arg.plot[0][0]]]]]]]]]]]]]],
+                                                    [`span`, {style: {[`font-family`]: ``}}, `Volume`],
+                                                    [`span`, {style: {[`font-family`]: ``, [`margin-left`]: `${8}px`}}, `(base, 15)`],
+                                                    [`span`, {id: `volbase`, style: {[`font-family`]: ``, [`margin-left`]: `${8}px`}}, `${Arg.XY[0][3]}`],
+                                                    [`span`, {style: {[`font-family`]: ``, [`margin-left`]: `${8}px`}}, `0`],
+                                                    [`span`, {style: {[`font-family`]: ``, [`font-size`]: `${10.88}px`, [`margin-left`]: `${8}px`}}, Arg.plot[0][0]]]]]]]]]]]]]],
           [`div`, {id: `XB`, class: `_gxM`, style: {background: `#000`, [`border-left`]: `${1}px solid #353535`, height: `${100}%`}}, 
             [[`div`, {style: {width: `${10}%`}}, 
               [[`div`, {style: {[`align-items`]: `center`, display: `none`, height: `${36}px`, [`justify-content`]: `center`, width: `${100}%`}}, 
