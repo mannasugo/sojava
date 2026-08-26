@@ -61,6 +61,24 @@ let Models = {
 
   init: {
 
+    dataout: (Arg) => {
+
+      return [`div`, {id: `do_mdl`, style: {background: `#0000008a`, [`font-family`]: `insvg`, hight: `${400}px`, margin: `auto`, width: `${100}%`}}, 
+        [[`div`, {class: `_gxM _geQ`, style: {margin: `${6}px ${12}px`}}, 
+          [[`span`, {style: {[`font-family`]: `aspg`, [`font-size`]: `${8.88}px`}}, `SNAPSHOT`], 
+          [`div`, {class: `_gZz`}, [[`span`, {style: {}}, [[`svg`, {id: ``, viewbox: `0 0 24 24`, style: {cursor: `pointer`, height: `${8}px`, width: `${8}px`}}, 
+            [[`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 2, d: `M0 0 24 24 M24 0 0 24 `}]]]]]]]]], 
+        [`div`, {style: {background: `#000000e5`}}, 
+          [[`img`, {style: {height: `calc(50vh)`, margin: `auto`, width: `max-content`}, src: ``}], 
+          [`div`, {class: `_gxM _geQ`, style: {margin: `${6}px ${12}px`}}, 
+            [[`a`, {id: ``, role: `snap`, class: `_gxM`, href: `javascript:;`, style: {[`align-items`]: `center`, background: `#0b0b4859`, border: `1px solid #0b0b48`, color: `#fff`, display: `flex`, [`padding`]: `${2}px ${12}px`, [`text-align`]: `center`, wdth: `${100}%`}}, 
+              [[`svg`, {id: ``, viewbox: `0 0 24 24`, style: {cursor: `pointer`, height: `${14}px`, [`margin-right`]: `${6}px`, width: `${14}px`}}, 
+                [[`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 1, d: `M2 20 22 20 22 4 2 4z M5 2 12 2`}], 
+                [`circle`, {stroke: `#fff`, cx: 12, cy: 12, r: 5}]]], 
+              [`span`, {style: {[`font-family`]: `aspg`, [`font-size`]: `${7.88}px`}}, `DOWNLOAD`]]]]]]]]];
+
+    },
+
     detail: (Arg) => {
 
       return [`p`, {style: {display: `flex`, [`font-family`]: `insvg`, padding: 0}}, 
@@ -127,7 +145,7 @@ let Models = {
             [`span`, {style: {[`text-align`]: `right`, width: `${15}%`}}, `Market/24h`],
             [`span`, {style: {[`text-align`]: `right`, width: `${20}%`}}, `Volume`],
             [`span`, {style: {[`text-align`]: `right`, width: `${15}%`}}, `Volume/24h`]]], 
-          [`div`, {style: {margin: `${6}px ${0}px`}}, DOM]]]]]
+          [`div`, {style: {margin: `${6}px ${0}px`}}, DOM]]]]];
     },
 
     oldOpen: () => {
@@ -855,7 +873,7 @@ let Models = {
                 [`div`, {class: `_eYG`, style: {[`border-left`]: `${1}px solid #353535`}}],
                 [`div`, {class: `_gZz`, style: {height: `${100}%`}}, 
                   [[`div`, {id: ``, class: `_gxM _geQ` , style: {[`border-left`]: `${1}px solid #353535`, height: `${100}%`, [`justify-content`]: `center`, [`max-width`]: `${30}px`}},
-                    [[`svg`, {viewbox: `0 0 24 24`, style: {height: `${13}px`, [`margin`]: `${2}px`, [`width`]: `${13}px`}}, 
+                    [[`svg`, {id: `dataout`, viewbox: `0 0 24 24`, style: {cursor: `pointer`, height: `${13}px`, [`margin`]: `${2}px`, [`width`]: `${13}px`}}, 
                       [[`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 1, d: `M14 4 4 4 4 20 20 20 20 10 M12 12 23 1 M16 1 23 1 23 8`}]]]]],
                   [`div`, {id: `XAC`, class: `_gxM`, style: {[`border-left`]: `${1}px solid #353535`, height: `${100}%`}}, 
                     [[`a`, {id: `modalSwap`, href: `javascript:;`, class: `v202501181301`, style: {[`align-self`]: `center`, height: `${17}px`, margin: `0 ${12}px`, width: `${17}px`}}], 

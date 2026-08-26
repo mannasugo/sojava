@@ -9,6 +9,59 @@ class Tools {
         this.synonyms = [[`\f`, ``], [`\n`, ``], [`\t`, ``], [`\r`, ``], [`'`, `u0027`], [`"`, `u0022`], [`/`, `u002f`], [`&`, `u0026`]];
   }
 
+  plotSave (Arg) {
+
+    let Plane = document.createElement(`canvas`);
+
+    let Span = Arg[0];
+
+    Plane.width = Span[0];
+
+    Plane.height = Span[1];
+
+    let Context = Plane.getContext(`2d`);
+
+    Context.fillStyle = `#000`;
+
+    Context.fillRect(0, 0, Span[0], Span[1]);
+
+    Context.fillStyle = `#fff`;
+
+    Context.font = `10.88pt aspg`;
+
+    Context.fillText(`SJV - SOJAVA:USD-NOK `, 24, 24);
+
+    Context.font = `8.88pt aspg`;
+
+    Context.fillText(`By Anonymous ${new Date().toGMTString()}`, 24, 48);
+
+    Context.lineWidth = 1.5;
+
+    Context.beginPath();
+
+    Context.moveTo(24, 72);
+
+    Context.lineTo(Span[0] - 24, 72);
+
+    Context.lineTo(Span[0] - 24, Span[1] - 48);
+
+    Context.lineTo(24, Span[1] - 48);
+
+    Context.closePath();
+
+    Context.strokeStyle = `#1e1e1e`;
+
+    Context.stroke();
+
+    Context.font = `10.88px insvg`;
+
+    Context.fillText(`https://sojava.xyz/trade/USD_NOK`, 24, Span[1] - 24);
+
+    let dataURL = Plane.toDataURL(`image/png`);
+
+    document.querySelector(`#do_mdl img`).setAttribute(`src`, dataURL)
+  }
+
   coats (types) { return JSON.stringify(types); }
 
   plains (Raw)  {
@@ -34,9 +87,9 @@ class Tools {
 
   slim (String) {
 
-        if (!String || String.length < 1 || String.match(/^(\s+)$/)) return;
+    if (!String || String.length < 1 || String.match(/^(\s+)$/)) return;
 
-        return String;
+    return String;
   }
 
   yScale (Arg) {
@@ -91,7 +144,7 @@ class Tools {
         if (Arg[1] === 60000*30 || Arg[1] === 60000*60 || Arg[1] === 60000*60*24) {String = new Date(Arg[0]).toDateString()}
 
         return `${String.substr(Arg[2][0], Arg[2][1])}`;
-    }
+  }
 }
 
 Tools = new Tools();

@@ -77,6 +77,24 @@ class Event {
       }]);
     }
 
+    this.listen([document.querySelector(`#dataout`), `click`, S => {
+
+      View.pop();
+
+      View.DOM([`#modal`, [Models.init.dataout()]]);
+
+      document.querySelector(`#modal`).style.display = `flex`;
+
+      this.listen([document.querySelector(`#do_mdl svg`), `click`, S => {
+
+        document.querySelector(`#modal`).style.display = `none`;
+
+        let Modals = Tools.typen(Clients.modals);
+      }]);
+
+      Tools.plotSave([[document.querySelector(`#XA`).clientWidth, document.querySelector(`#XA`).clientHeight]]);
+    }]);
+
     this.listen([document.querySelector(`#modalWallet`), `click`, S => {
 
       let Obj = document.querySelector(`#modalWallet`).parentNode.querySelector(`div`);

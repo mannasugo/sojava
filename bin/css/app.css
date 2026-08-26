@@ -558,7 +558,9 @@ p > span + span {margin-right: 4px; opacity: .45}
   #clientSlot h2, #mugin h2, #vowCoin h2 {letter-spacing: -.5px;font-size: 28px;font-weight:normal;line-height: 36px;color:#000;}
 }
 
-@media (min-width: 720px) {  }
+@media (min-width: 720px) {}
+
+@media (min-width: 848px) { #do_mdl {max-width: 800px} }
 
 @media (max-width: 920px) {
 
@@ -568,6 +570,8 @@ p > span + span {margin-right: 4px; opacity: .45}
 
 	._wrap_202203262208 #coin-meta, ._wrap_202203262208 #pittools, ._wrap_202203262208 #take { margin-top: 45px }
 }
+
+@media (max-width: 848px) { #do_mdl {max-width: 90%} }
 
 @media (max-width: 720px) {
 
