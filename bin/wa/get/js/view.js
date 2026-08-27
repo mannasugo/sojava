@@ -962,8 +962,8 @@ let Models = {
                                                     [`g`, {class: `g`}, [SVG[12]]],
                                                     [`path`, {id: `floatVol-`, stroke: `#fff`, d: ``}],
                                                     [`text`, {id: `floatVol`, fill: `#fff`, x: 20, y: ``, [`font-family`]: `intext`, [`font-size`]: `${11.88}px`, [`letter-spacing`]: `${.25}px`}, ``]]]]],
-                                        [`div`, {style: {background: `#000000D9`, [`font-family`]: `intext`, [`font-size`]: `${9.88}px`, [`line-height`]: `${12}px`, margin: `${4}px`, padding: `${4}px`, position: `absolute`, top: 0}}, 
-                                          [[`div`, {class: `_gxM _geQ`, style: {[`font-family`]: `aspg`}}, 
+                                        [`div`, {style: {background: `#000000D9`, [`font-family`]: `consola`, [`font-size`]: `${9.88}px`, [`line-height`]: `${12}px`, margin: `${4}px`, padding: `${4}px`, position: `absolute`, top: 0}}, 
+                                          [[`div`, {class: `_gxM _geQ`, style: {[`font-family`]: `insvg`}}, 
                                                 [
                                                     [`span`, {style: {[`font-family`]: ``}}, `Volume`],
                                                     [`span`, {style: {[`font-family`]: ``, [`margin-left`]: `${8}px`}}, `(base, 15)`],

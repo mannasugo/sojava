@@ -92,7 +92,187 @@ class Event {
         let Modals = Tools.typen(Clients.modals);
       }]);
 
-      Tools.plotSave([[document.querySelector(`#XA`).clientWidth, document.querySelector(`#XA`).clientHeight]]);
+      let tSZ = parseInt(Clients.tSZ);
+
+      let Stamp = [
+        new Date(`${new Date(tSZ).getFullYear()}-${new Date(tSZ).getMonth() + 1}-${new Date(tSZ).getDate()}`).valueOf(), 
+        new Date().valueOf()];
+
+      io().emit(`az`, [Arg.plot[0], Clients.plotXSplit, parseInt((((document.querySelector(`#XA`).clientWidth)*.8)/6.95).toFixed(0)), tSZ, Stamp[1], Stamp[0]]);
+
+      io().on(`az`, AZ => {
+
+        if (Stamp[1] === AZ[0]) {
+
+          Tools.plotSave([[document.querySelector(`#XA`).clientWidth, document.querySelector(`#XA`).clientHeight], Arg, AZ]);
+
+          /*let G = document.querySelectorAll(`svg .g`), OM = [[]], SVG = [[], [], [], [], [], [], [], [], [], [], [], [], [], []];
+
+            Vols = Vols.sort((A, B) => {return B - A});
+
+            let tsz = AZ[1].sort((A, B) => {return B[0] - A[0]})[0][0];
+
+            tsz = new Date(`${new Date(tsz).toLocaleDateString()} ${new Date(tsz).getHours()}:00`).valueOf() + Split.abs*Split.C*4;
+
+            if (Split.abs === 60000*60) tsz = new Date(new Date(tsz).toLocaleDateString()).valueOf() - Split.abs*Split.C;
+
+            let Xlet = [];
+
+            for (let i = 0; i < document.body.clientWidth/(Split.C*4.75) + 2; i++) {Xlet.push(tsz - i*Split.abs*Split.C);}
+
+            let Old = [];
+
+            Tools.typen(Clients.old)[1].forEach(Obj => {
+
+              if (Clients.plotXSplit === `1D`) {
+
+                Obj[3] = new Date(`${new Date(Obj[3]).getFullYear()}-${new Date(Obj[3]).getMonth() + 1}-${new Date(Obj[3]).getDate()} 00:00`).valueOf();
+
+                Old.push(Obj);
+              }
+
+              if (Clients.plotXSplit === `1H`) {
+
+                Obj[3] = new Date(`${new Date(Obj[3]).getFullYear()}-${new Date(Obj[3]).getMonth() + 1}-${new Date(Obj[3]).getDate()} ${new Date(Obj[3]).getHours()}:00`).valueOf();
+
+                Old.push(Obj);
+              }
+
+      if (Clients.plotXSplit === `30M`) {
+
+        let Z = Math.floor(new Date(Obj[3]).getMinutes()/30)*30*60000; 
+
+        Obj[3] = new Date(`${new Date(Obj[3]).getFullYear()}-${new Date(Obj[3]).getMonth() + 1}-${new Date(Obj[3]).getDate()} ${new Date(Obj[3]).getHours()}:00`).valueOf() + Z;
+
+        Old.push(Obj);
+      } 
+
+      if (Clients.plotXSplit === `15M`) {
+
+        let Z = Math.floor(new Date(Obj[3]).getMinutes()/15)*15*60000; 
+
+        Obj[3] = new Date(`${new Date(Obj[3]).getFullYear()}-${new Date(Obj[3]).getMonth() + 1}-${new Date(Obj[3]).getDate()} ${new Date(Obj[3]).getHours()}:00`).valueOf() + Z;
+
+        Old.push(Obj);
+      } 
+
+      if (Clients.plotXSplit === `5M`) {
+
+        let Z = Math.floor(new Date(Obj[3]).getMinutes()/5)*5*60000; 
+
+        Obj[3] = new Date(`${new Date(Obj[3]).getFullYear()}-${new Date(Obj[3]).getMonth() + 1}-${new Date(Obj[3]).getDate()} ${new Date(Obj[3]).getHours()}:00`).valueOf() + Z;
+
+        Old.push(Obj);
+      } 
+
+      if (Clients.plotXSplit === `3M`) {
+
+        let Z = Math.floor(new Date(Obj[3]).getMinutes()/3)*3*60000; 
+
+        Obj[3] = new Date(`${new Date(Obj[3]).getFullYear()}-${new Date(Obj[3]).getMonth() + 1}-${new Date(Obj[3]).getDate()} ${new Date(Obj[3]).getHours()}:00`).valueOf() + Z;
+
+        Old.push(Obj);
+      }
+
+      if (Clients.plotXSplit === `1M`) {
+
+        Obj[3] = new Date(`${new Date(Obj[3]).getFullYear()}-${new Date(Obj[3]).getMonth() + 1}-${new Date(Obj[3]).getDate()} ${new Date(Obj[3]).getHours()}:${new Date(Obj[3]).getMinutes()}`).valueOf();
+
+        Old.push(Obj);
+      }       
+            });
+
+            AZ[1].sort((A, B) => {return A[0] - B[0]}).forEach((K, i) => {
+
+              if (K[2].length > 0) {
+
+                SVG[2].push([`line`, {id: `g${K[0]}`, x1: i*7.125 + .05, y1: .15*Y + ((HL[0] - K[2][0])*.35*Y)/(HL[0] - HL[HL.length - 1]), x2: i*7.125 + .05, y2: .15*Y + ((HL[0] - K[2][1])*.35*Y)/(HL[0] - HL[HL.length - 1]), stroke: (K[1][0] > K[1][1])? `#e3415d`: `#6bc679`, [`stroke-width`]: .95}]);
+        
+                let OC = Tools.typen(Tools.coats(K[1]));
+
+                OC.sort((A, B) => {return B - A});
+        
+                SVG[3].push([`rect`, {id: `g${K[0]}`, x: (i*7.125) - 2, y: .15*Y + ((HL[0] - OC[0])*.35*Y)/(HL[0] - HL[HL.length - 1]), width: 4.25, height: ((OC[0] - OC[1])*.35*Y)/(HL[0] - HL[HL.length - 1]), fill: (K[1][0] > K[1][1])? `#e3415d`: `#000`, stroke: (K[1][0] > K[1][1])? `#e3415d`: `#6bc679`, [`stroke-width`]: 1}]);
+        
+                SVG[10].push([`rect`, {x: (i*7.125) - 2, y: `${102 - (K[3]*100)/Vols[0]}%`, width: 4.25, height: `${(K[3]*100)/Vols[0] - 3}%`, fill: (K[1][0] > K[1][1])? `#e3415d`: `#000`, stroke: (K[1][0] > K[1][1])? `#e3415d`: `#6bc679`, [`stroke-width`]: 1}]);
+        
+                SVG[13].push([`rect`, {id: Tools.coats(K), class: `info`, x: (i*7.125) - 2, y: 0, width: 4.25, height: `${100}%`, fill: `transparent`, stroke: `transparent`}]);            
+              }
+
+              Old.forEach(Obj => {
+
+                if (Obj.indexOf(K[0]) > -1) {
+
+                  OM[0].push([`g`, {style: {cursor: `pointer`}}, 
+                    [[`circle`, {r: 8, cx: i*7.12, cy: .15*Y + ((HL[0] - Obj[2])*.35*Y)/(HL[0] - HL[HL.length - 1]), stroke: `#fff`, [`stroke-width`]: 1}], 
+                    [`circle`, {r: 4, cx: i*7.12, cy: .15*Y + ((HL[0] - Obj[2])*.35*Y)/(HL[0] - HL[HL.length - 1]), style: {cursor: `pointer`}, fill: (Obj[0] === `sell`)? `#e3415d`: `#6bc679`, stroke: `none`, [`stroke-width`]: 1}]]]);
+                }
+              });
+
+              if (Xlet.indexOf(K[0]) > -1 && Clients.plotXSplit !== `30M` && Clients.plotXSplit !== `1D`) {
+
+                SVG[7].push([`text`, {x: (i*7.12) + Split.tox, y: 17, fill: `#fff`, style: {[`font-family`]: `insvg`, [`font-size`]: `${11.88}px`, [`letter-spacing`]: `${.25}px`}}, Tools.formatplanex([K[0], Split.abs, Split.sub])]);
+
+                SVG[0].push([`line`, {x1: i*7.12, y1: 0, x2: i*7.12, y2: 1000, stroke: `#1e1e1e`, [`stroke-dasharray`]: 0, [`stroke-width`]: 1}]);
+              }
+
+              let X_D = new Date(`${new Date(K[0]).getFullYear()}-${new Date(K[0]).getMonth() + 1}-${new Date(K[0]).getDate()} 00:00`).valueOf();
+
+              if (Clients.plotXSplit === `30M` && K[0] === X_D) {
+
+                SVG[7].push([`text`, {x: (i*7.12) + Split.tox, y: 17, fill: `#fff`, style: {[`font-family`]: `intext`, [`font-size`]: `${10.88}px`, [`letter-spacing`]: `${.25}px`}}, Tools.formatplanex([K[0], Split.abs, Split.sub])]);
+
+                SVG[0].push([`line`, {x1: i*7.12, y1: 0, x2: i*7.12, y2: 1000, stroke: `#1e1e1e`, [`stroke-dasharray`]: 0, [`stroke-width`]: 1}]);
+              }
+
+              if (Clients.plotXSplit === `1D` && new Date(K[0]).getDate() === 1) {
+
+                SVG[7].push([`text`, {x: (i*7.12) + Split.tox, y: 17, fill: `#fff`, style: {[`font-family`]: `insvg`, [`font-size`]: `${11.88}px`, [`letter-spacing`]: `${.25}px`}}, Tools.formatplanex([K[0], Split.abs, Split.sub])]);
+
+                SVG[0].push([`line`, {x1: i*7.12, y1: 0, x2: i*7.12, y2: 1000, stroke: `#1e1e1e`, [`stroke-dasharray`]: 0, [`stroke-width`]: 1}]);
+              }
+            });
+
+            /**
+
+            SVG[5] = [[`text`, {id: `ZY`, x: 20, y: 0, fill: `#fff`, style: {[`font-family`]: `insvg`, [`font-size`]: `${11.88}px`, [`letter-spacing`]: `${.25}px`}}]];
+
+            /**
+            G.forEach((Vect, i) => {
+
+              View.pop();
+
+              Vect.innerHTML = View.ModelDOM(SVG[i]);
+            });
+
+            document.querySelector(`#g`).innerHTML = View.ModelDOM(SVG[13]);
+
+            document.querySelector(`#gSwap`).innerHTML = View.ModelDOM(OM[0]);
+
+            document.querySelectorAll(`.info`).forEach(SVG => {
+
+              this.listen([SVG, `mouseover`, S => {
+
+                let Stat = Tools.typen(this.getSource(S).id);
+
+                document.querySelector(`#info`).style.display = `flex`;
+
+        View.pop();
+
+        View.DOM([`#info`, [Models.init.detail([new Date(Stat[0]).toString().substr(4, 17), Stat[1][0], Stat[2][0], Stat[2][1], Stat[1][1], ((Stat[1][1] - Stat[1][0])/Stat[1][0]*100).toFixed(2)])]]);
+
+        document.querySelector(`#info`).innerHTML = `${new Date(Stat[0]).toString().substr(4, 17)} Open: ${Stat[1][0]} High: ${Stat[2][0]} Low: ${Stat[2][1]} Close: ${Stat[1][1]} ${((Stat[1][1] - Stat[1][0])/Stat[1][0]*100).toFixed(2)}%`;
+      
+                document.querySelector(`#volbase`).style.color = (Stat[1][0] > Stat[1][1])? `#E3415D`: `#6BC679`;
+
+                document.querySelector(`#volbase`).innerHTML = Stat[3];
+              }])});
+
+            View.pop();
+
+            View.DOM([`#gSwapY`, Models.init.toSwap({HL: HL, Y: Y})]);*/
+        }
+      });
     }]);
 
     this.listen([document.querySelector(`#modalWallet`), `click`, S => {

@@ -1,8 +1,15 @@
 * {box-sizing: border-box;}
 
 @font-face {
-  font-family: 'insvg';
-  src: url('/wa/get/font/din.ttf') format('truetype');
+  font-family: consola;
+  src: url(/wa/get/font/consolas.ttf) format('truetype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: insvg;
+  src: url(/wa/get/font/din.ttf) format('truetype');
   font-weight: 100;
   font-style: normal;
 }
@@ -92,7 +99,7 @@ body, button, input, textarea {
 
 body {  
   color: #191414;
-  font-family: qb;
+  font-family: consola;
   font-size: 16px;
   font-weight: 300;
 }

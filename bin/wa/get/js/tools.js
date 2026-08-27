@@ -4,92 +4,9 @@ class Tools {
 
   constructor () {
 
-        this.call = new XMLHttpRequest;
+    this.call = new XMLHttpRequest;
 
-        this.synonyms = [[`\f`, ``], [`\n`, ``], [`\t`, ``], [`\r`, ``], [`'`, `u0027`], [`"`, `u0022`], [`/`, `u002f`], [`&`, `u0026`]];
-  }
-
-  plotSave (Arg) {
-
-    let Plane = document.createElement(`canvas`);
-
-    let Span = Arg[0];
-
-    Plane.width = Span[0];
-
-    Plane.height = Span[1];
-
-    let Context = Plane.getContext(`2d`);
-
-    Context.fillStyle = `#000`;
-
-    Context.fillRect(0, 0, Span[0], Span[1]);
-
-    Context.fillStyle = `#fff`;
-
-    Context.font = `10.88pt aspg`;
-
-    Context.fillText(`SJV - SOJAVA:USD-NOK `, 24, 24);
-
-    Context.font = `8.88pt aspg`;
-
-    Context.fillText(`By Anonymous ${new Date().toGMTString()}`, 24, 48);
-
-    Context.lineWidth = 1.5;
-
-    Context.beginPath();
-
-    Context.moveTo(24, 72);
-
-    Context.lineTo(Span[0] - 24, 72);
-
-    Context.lineTo(Span[0] - 24, Span[1] - 48);
-
-    Context.lineTo(24, Span[1] - 48);
-
-    Context.closePath();
-
-    Context.strokeStyle = `#1e1e1e`;
-
-    Context.stroke();
-
-    Context.font = `10.88px insvg`;
-
-    Context.fillText(`https://sojava.xyz/trade/USD_NOK`, 24, Span[1] - 24);
-
-    let dataURL = Plane.toDataURL(`image/png`);
-
-    document.querySelector(`#do_mdl img`).setAttribute(`src`, dataURL)
-  }
-
-  coats (types) { return JSON.stringify(types); }
-
-  plains (Raw)  {
-
-        this.synonyms.slice(4).forEach(Regex => {
-
-            Raw = Raw.replace(new RegExp(Regex[1], `g`), Regex[0]);
-        });
-
-        return Raw;
-  }
-
-  pull (Arg) {
-
-        this.call.open(`POST`, Arg[0], true);
-
-        this.call.setRequestHeader(`Content-Type`, `application/json`);
-
-        this.call.send(JSON.stringify(Arg[1]));
-
-        return this.call;
-  }
-
-  slim (String) {
-
-    if (!String || String.length < 1 || String.match(/^(\s+)$/)) return;
-
-    return String;
+    this.synonyms = [[`\f`, ``], [`\n`, ``], [`\t`, ``], [`\r`, ``], [`'`, `u0027`], [`"`, `u0022`], [`/`, `u002f`], [`&`, `u0026`]];
   }
 
   yScale (Arg) {
@@ -133,6 +50,148 @@ class Tools {
         }
 
         return [RH, AY];
+  }
+
+  plotSave (Arg) {
+
+    let Plane = document.createElement(`canvas`);
+
+    let Span = Arg[0];
+
+    Plane.width = Span[0];
+
+    Plane.height = Span[1];
+
+    let Context = Plane.getContext(`2d`);
+
+    Context.fillStyle = `#000`;
+
+    Context.fillRect(0, 0, Span[0], Span[1]);
+
+    Context.fillStyle = `#fff`;
+
+    Context.font = `10.88pt aspg`;
+
+    Context.fillText(`SJV – SOJAVA:${Arg[1].plot[0][0]}–${Arg[1].plot[0][1]} ${Clients.plotXSplit} –`, 24, 24);
+
+    Context.font = `8.88pt aspg`;
+
+    Context.fillText(`By Anonymous ${new Date().toGMTString()}`, 24, 48);
+
+    Context.lineWidth = 1.5;
+
+    Context.beginPath();
+
+    Context.moveTo(24, 72);
+
+    Context.lineTo(Span[0] - 24, 72);
+
+    Context.lineTo(Span[0] - 24, Span[1] - 48);
+
+    Context.lineTo(24, Span[1] - 48);
+
+    Context.closePath();
+
+    Context.strokeStyle = `#1e1e1e`;
+
+    Context.stroke();
+
+    Context.strokeStyle = `#1e1e1e`;
+
+    Context.lineWidth = 1;
+
+    Context.beginPath();
+
+    Context.moveTo((Span[0]*.8)-48, 72);
+
+    Context.lineTo((Span[0]*.8)-48, Span[1] - 48);
+
+    Context.stroke();
+
+    let HL = [], Vols = [];
+
+    let CAV = 0, RH = 0;
+
+    let AZ = Arg[2];
+
+    AZ[1].forEach(K => {
+
+      if (K[2].length > 0) {
+
+        HL.push(K[2][0]); 
+
+        HL.push(K[2][1]);
+
+        Vols.push(K[3]);
+      }
+    });
+
+    HL.sort((A, B) => {return B - A});
+
+    RH = HL[0] - HL[HL.length - 1]; CAV = 2;
+
+    let Y = Span[1] + 72;
+
+    for (let A = 0; A < 25; A++) {
+
+      let AY = (this.yScale([RH/CAV, HL[0]])[0]*16 + this.yScale([RH/CAV, HL[0]])[1]) - this.yScale([RH/CAV, HL[0]])[0]*A;
+
+      //if (.15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5 < Span[1] - 48 || .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5 > 72) {
+
+        Context.strokeStyle = `#1e1e1e`;
+
+        Context.beginPath();
+
+      //SVG[1].push([`line`, {style: {visibility: (.15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) > .70*Y)? `collapse`: `visible`}, x1: 0, x2: 4000, y1: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5, y2: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5, stroke: `#1e1e1e`, [`stroke-dasharray`]: 0, [`stroke-width`]: 1}]);    
+    
+        Context.moveTo(24, .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5);
+
+        Context.lineTo((Span[0]*.8)-48, .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5);
+
+        Context.stroke();
+      //}
+      //SVG[4].push([`text`, {x: 20, y: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + 4, fill: `#fff`, style: {[`font-family`]: `insvg`, [`font-size`]: `${11.88}px`, [`letter-spacing`]: `${.25}px`}}, `${AY}`]);
+        
+      //SVG[6].push([`line`, {x1: 0, x2: 8, y1: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5, y2: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5, stroke: `#fff`, [`stroke-dasharray`]: 0, [`stroke-width`]: 1}]);    
+    }
+
+    Context.font = `9.88px insvg`;
+
+    Context.fillText(`https://sojava.xyz/trade/${Arg[1].plot[0][0]}_${Arg[1].plot[0][1]}`, 24, Span[1] - 24);
+
+    let dataURL = Plane.toDataURL(`image/png`);
+
+    document.querySelector(`#do_mdl img`).setAttribute(`src`, dataURL)
+  }
+
+  coats (types) { return JSON.stringify(types); }
+
+  plains (Raw)  {
+
+        this.synonyms.slice(4).forEach(Regex => {
+
+            Raw = Raw.replace(new RegExp(Regex[1], `g`), Regex[0]);
+        });
+
+        return Raw;
+  }
+
+  pull (Arg) {
+
+        this.call.open(`POST`, Arg[0], true);
+
+        this.call.setRequestHeader(`Content-Type`, `application/json`);
+
+        this.call.send(JSON.stringify(Arg[1]));
+
+        return this.call;
+  }
+
+  slim (String) {
+
+    if (!String || String.length < 1 || String.match(/^(\s+)$/)) return;
+
+    return String;
   }
 
   typen (coat) { return JSON.parse(coat); }
