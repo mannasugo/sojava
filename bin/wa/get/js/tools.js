@@ -96,6 +96,14 @@ class Tools {
 
     Context.stroke();
 
+    Context.beginPath();
+
+    Context.moveTo(24, Span[1]*.80 - 48);
+
+    Context.lineTo(Span[0] - 24, Span[1]*.80 - 48);
+
+    Context.stroke();
+
     Context.strokeStyle = `#1e1e1e`;
 
     Context.lineWidth = 1;
@@ -130,32 +138,44 @@ class Tools {
 
     RH = HL[0] - HL[HL.length - 1]; CAV = 2;
 
-    let Y = Span[1] + 72;
+    let Y = Span[1]*.75 + 72;
 
-    for (let A = 0; A < 25; A++) {
+    let YScale = [(this.yScale([RH/CAV, HL[0]])[0]), this.yScale([RH/CAV, HL[HL.length - 1]])[1],  this.yScale([RH/CAV, HL[0]])[1]];
 
-      let AY = (this.yScale([RH/CAV, HL[0]])[0]*16 + this.yScale([RH/CAV, HL[0]])[1]) - this.yScale([RH/CAV, HL[0]])[0]*A;
+    for (let A = 0; A < Math.ceil(((YScale[2]+YScale[0])-(YScale[1]-YScale[0]))/YScale[0])+1; A++) {
 
-      //if (.15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5 < Span[1] - 48 || .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5 > 72) {
+      let AY = (this.yScale([RH/CAV, HL[0]])[0]*1 + this.yScale([RH/CAV, HL[0]])[1]) - this.yScale([RH/CAV, HL[0]])[0]*A;
 
-        Context.strokeStyle = `#1e1e1e`;
+      Context.strokeStyle = `#1e1e1e`;
 
-        Context.beginPath();
+      Context.beginPath();
 
-      //SVG[1].push([`line`, {style: {visibility: (.15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) > .70*Y)? `collapse`: `visible`}, x1: 0, x2: 4000, y1: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5, y2: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5, stroke: `#1e1e1e`, [`stroke-dasharray`]: 0, [`stroke-width`]: 1}]);    
-    
-        Context.moveTo(24, .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5);
+      Context.moveTo(24, .26*Y + ((HL[0] - (AY))*.30*Y)/(HL[0] - HL[HL.length - 1]) + .5);
 
-        Context.lineTo((Span[0]*.8)-48, .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5);
+      Context.lineTo((Span[0]*.8)-48, .26*Y + ((HL[0] - (AY))*.30*Y)/(HL[0] - HL[HL.length - 1]) + .5);
 
-        Context.stroke();
-      //}
+      Context.stroke();
+
+      Context.strokeStyle = `#fff`;
+
+      Context.beginPath();
+
+      Context.moveTo((Span[0]*.8)-48, .26*Y + ((HL[0] - (AY))*.30*Y)/(HL[0] - HL[HL.length - 1]) + .5);
+
+      Context.lineTo((Span[0]*.8)+8-48, .26*Y + ((HL[0] - (AY))*.30*Y)/(HL[0] - HL[HL.length - 1]) + .5);
+
+      Context.stroke();
+
+      Context.font = `10.88px insvg`;
+
+      Context.fillText(AY, (Span[0]*.8)+20-48, .26*Y + ((HL[0] - (AY))*.30*Y)/(HL[0] - HL[HL.length - 1]) + 4)
+      
       //SVG[4].push([`text`, {x: 20, y: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + 4, fill: `#fff`, style: {[`font-family`]: `insvg`, [`font-size`]: `${11.88}px`, [`letter-spacing`]: `${.25}px`}}, `${AY}`]);
         
       //SVG[6].push([`line`, {x1: 0, x2: 8, y1: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5, y2: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5, stroke: `#fff`, [`stroke-dasharray`]: 0, [`stroke-width`]: 1}]);    
     }
 
-    Context.font = `9.88px insvg`;
+    Context.font = `10.88px insvg`;
 
     Context.fillText(`https://sojava.xyz/trade/${Arg[1].plot[0][0]}_${Arg[1].plot[0][1]}`, 24, Span[1] - 24);
 
