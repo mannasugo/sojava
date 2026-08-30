@@ -78,7 +78,7 @@ class Tools {
 
     Context.fillText(`By Anonymous ${new Date().toGMTString()}`, 24, 48);
 
-    Context.lineWidth = 1.5;
+    Context.lineWidth = 1.75;
 
     Context.beginPath();
 
@@ -102,6 +102,21 @@ class Tools {
 
     Context.lineTo(Span[0] - 24, Span[1]*.80 - 48);
 
+    Context.stroke()
+
+
+    Context.lineWidth = 1;
+
+    Context.moveTo(24, Span[1] - 48 -24);
+
+    Context.lineTo(Span[0] - 24, Span[1] - 48 -24);
+
+
+    Context.moveTo(24, Span[1] - 48 -54);
+
+    Context.lineTo(Span[0] - 24, Span[1] - 48 -54);
+
+
     Context.stroke();
 
     Context.strokeStyle = `#1e1e1e`;
@@ -121,6 +136,26 @@ class Tools {
     let CAV = 0, RH = 0;
 
     let AZ = Arg[2];
+
+    let Split = Constants.ival[Clients.plotXSplit];
+
+    AZ[1].sort((A, B) => {return A[0] - B[0]}).forEach((K, i) => {
+
+      if (Clients.plotXSplit === `1D` && new Date(K[0]).getDate() === 1) {
+
+        Context.beginPath();
+
+        Context.moveTo(i*7.12, 72);
+
+        Context.lineTo(i*7.12, Span[1]*.80 - 48);
+
+        Context.stroke();
+
+        Context.font = `9.88px aspg`;
+
+        Context.fillText(this.formatplanex([K[0], Split.abs, Split.sub]), (i*7.12) + Split.tox, Span[1] - 48 - 32);
+      }
+    });
 
     AZ[1].forEach(K => {
 
@@ -168,11 +203,7 @@ class Tools {
 
       Context.font = `10.88px insvg`;
 
-      Context.fillText(AY, (Span[0]*.8)+20-48, .26*Y + ((HL[0] - (AY))*.30*Y)/(HL[0] - HL[HL.length - 1]) + 4)
-      
-      //SVG[4].push([`text`, {x: 20, y: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + 4, fill: `#fff`, style: {[`font-family`]: `insvg`, [`font-size`]: `${11.88}px`, [`letter-spacing`]: `${.25}px`}}, `${AY}`]);
-        
-      //SVG[6].push([`line`, {x1: 0, x2: 8, y1: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5, y2: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5, stroke: `#fff`, [`stroke-dasharray`]: 0, [`stroke-width`]: 1}]);    
+      Context.fillText(AY, (Span[0]*.8)+20-48, .26*Y + ((HL[0] - (AY))*.30*Y)/(HL[0] - HL[HL.length - 1]) + 4);
     }
 
     Context.font = `10.88px insvg`;

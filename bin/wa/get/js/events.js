@@ -180,9 +180,9 @@ class Event {
 
         Old.push(Obj);
       }       
-            });
+    });
 
-            AZ[1].sort((A, B) => {return A[0] - B[0]}).forEach((K, i) => {
+    AZ[1].sort((A, B) => {return A[0] - B[0]}).forEach((K, i) => {
 
               if (K[2].length > 0) {
 
