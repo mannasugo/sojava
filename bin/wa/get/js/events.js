@@ -98,13 +98,13 @@ class Event {
         new Date(`${new Date(tSZ).getFullYear()}-${new Date(tSZ).getMonth() + 1}-${new Date(tSZ).getDate()}`).valueOf(), 
         new Date().valueOf()];
 
-      io().emit(`az`, [Arg.plot[0], Clients.plotXSplit, parseInt((((document.querySelector(`#XA`).clientWidth)*.8)/6.95).toFixed(0)), tSZ, Stamp[1], Stamp[0]]);
+      io().emit(`az`, [Arg.plot[0], Clients.plotXSplit, parseInt((((document.querySelector(`#XA`).clientWidth)*.8)/7.66).toFixed(0)), tSZ, Stamp[1], Stamp[0]]);
 
       io().on(`az`, AZ => {
 
         if (Stamp[1] === AZ[0]) {
 
-          Tools.plotSave([[document.querySelector(`#XA`).clientWidth, document.querySelector(`#XA`).clientHeight], Arg, AZ]);
+          Tools.plotSave([[document.querySelector(`#XA`).clientWidth + 68, document.querySelector(`#XA`).clientHeight], Arg, AZ]);
 
           /*let G = document.querySelectorAll(`svg .g`), OM = [[]], SVG = [[], [], [], [], [], [], [], [], [], [], [], [], [], []];
 

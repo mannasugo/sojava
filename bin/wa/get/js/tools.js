@@ -131,6 +131,8 @@ class Tools {
 
     Context.stroke();
 
+    let Y = Span[1]*.75 + 72;
+
     let HL = [], Vols = [];
 
     let CAV = 0, RH = 0;
@@ -138,24 +140,6 @@ class Tools {
     let AZ = Arg[2];
 
     let Split = Constants.ival[Clients.plotXSplit];
-
-    AZ[1].sort((A, B) => {return A[0] - B[0]}).forEach((K, i) => {
-
-      if (Clients.plotXSplit === `1D` && new Date(K[0]).getDate() === 1) {
-
-        Context.beginPath();
-
-        Context.moveTo(i*7.12, 72);
-
-        Context.lineTo(i*7.12, Span[1]*.80 - 48);
-
-        Context.stroke();
-
-        Context.font = `9.88px aspg`;
-
-        Context.fillText(this.formatplanex([K[0], Split.abs, Split.sub]), (i*7.12) + Split.tox, Span[1] - 48 - 32);
-      }
-    });
 
     AZ[1].forEach(K => {
 
@@ -171,13 +155,84 @@ class Tools {
 
     HL.sort((A, B) => {return B - A});
 
-    RH = HL[0] - HL[HL.length - 1]; CAV = 2;
+    AZ[1].sort((A, B) => {return A[0] - B[0]}).forEach((K, i) => {
 
-    let Y = Span[1]*.75 + 72;
+      Context.fillStyle = `#fff`;
+
+    Context.strokeStyle = `#1e1e1e`;
+
+      if (Clients.plotXSplit === `1D` && new Date(K[0]).getDate() === 1) {
+
+        Context.beginPath();
+
+        Context.moveTo(i*7.12+24, 72);
+
+        Context.lineTo(i*7.12+24, Span[1]*.80 - 48);
+
+        Context.stroke();
+
+        Context.font = `9.88px aspg`;
+
+        Context.fillText(this.formatplanex([K[0], Split.abs, Split.sub]), (i*7.12) + Split.tox+24, Span[1] - 48 - 32);
+      }
+
+      if (K[2].length > 0) {
+
+        //SVG[2].push([`line`, {id: `g${K[0]}`, x1: i*7.125 + .05, y1: .15*Y + ((HL[0] - K[2][0])*.35*Y)/(HL[0] - HL[HL.length - 1]), x2: i*7.125 + .05, y2: .15*Y + ((HL[0] - K[2][1])*.35*Y)/(HL[0] - HL[HL.length - 1]), stroke: (K[1][0] > K[1][1])? `#e3415d`: `#6bc679`, [`stroke-width`]: .95}]);
+        
+        let OC = this.typen(this.coats(K[1]));
+
+        OC.sort((A, B) => {return B - A});
+        
+        //SVG[3].push([`rect`, {id: `g${K[0]}`, x: (i*7.125) - 2, y: .15*Y + ((HL[0] - OC[0])*.35*Y)/(HL[0] - HL[HL.length - 1]), width: 4.25, height: ((OC[0] - OC[1])*.35*Y)/(HL[0] - HL[HL.length - 1]), fill: (K[1][0] > K[1][1])? `#e3415d`: `#000`, stroke: (K[1][0] > K[1][1])? `#e3415d`: `#6bc679`, [`stroke-width`]: 1}]);
+        
+        //S//VG[10].push([`rect`, {x: (i*7.125) - 2, y: `${102 - (K[3]*100)/Vols[0]}%`, width: 4.25, height: `${(K[3]*100)/Vols[0] - 3}%`, fill: (K[1][0] > K[1][1])? `#e3415d`: `#000`, stroke: (K[1][0] > K[1][1])? `#e3415d`: `#6bc679`, [`stroke-width`]: 1}]);
+      
+        Context.beginPath();
+
+        if (K[1][0] > K[1][1]) {
+
+          Context.strokeStyle = `#e3415d`;}     
+
+        else if (K[1][0] < K[1][1])  {
+
+          Context.strokeStyle = `#6bc679`;}
+
+        Context.moveTo(i*7.125 + .05 +24, .15*Y + ((HL[0] - K[2][0])*.35*Y)/(HL[0] - HL[HL.length - 1])+72);
+
+        Context.lineTo(i*7.125 + .05 +24, .15*Y + ((HL[0] - K[2][1])*.35*Y)/(HL[0] - HL[HL.length - 1])+72);
+
+        Context.stroke();
+
+        if (K[1][0] > K[1][1]) {
+
+          Context.strokeStyle = `#e3415d`;
+
+          Context.fillStyle = `#e3415d`;
+
+          Context.fillRect(((i*7.125) - 2)+24, .15*Y + ((HL[0] - OC[0])*.35*Y)/(HL[0] - HL[HL.length - 1])+72, 4.25, ((OC[0] - OC[1])*.35*Y)/(HL[0] - HL[HL.length - 1])); 
+        }     
+
+        else if (K[1][0] < K[1][1])  {
+
+          Context.strokeStyle = `#6bc679`;
+
+          Context.fillStyle = `#000`; 
+
+          Context.fillRect(((i*7.125) - 2)+24, .15*Y + ((HL[0] - OC[0])*.35*Y)/(HL[0] - HL[HL.length - 1])+72, 4.25, ((OC[0] - OC[1])*.35*Y)/(HL[0] - HL[HL.length - 1]));      
+        
+          Context.fill()
+
+          Context.strokeRect(((i*7.125) - 2)+24, .15*Y + ((HL[0] - OC[0])*.35*Y)/(HL[0] - HL[HL.length - 1])+72, 4.25, ((OC[0] - OC[1])*.35*Y)/(HL[0] - HL[HL.length - 1]));      
+        }
+      }
+    });
+
+    RH = HL[0] - HL[HL.length - 1]; CAV = 2;
 
     let YScale = [(this.yScale([RH/CAV, HL[0]])[0]), this.yScale([RH/CAV, HL[HL.length - 1]])[1],  this.yScale([RH/CAV, HL[0]])[1]];
 
-    for (let A = 0; A < Math.ceil(((YScale[2]+YScale[0])-(YScale[1]-YScale[0]))/YScale[0])+1; A++) {
+    for (let A = 0; A < Math.ceil(((YScale[2]/*+YScale[0]*/)-(YScale[1]-YScale[0]))/YScale[0])+1; A++) {
 
       let AY = (this.yScale([RH/CAV, HL[0]])[0]*1 + this.yScale([RH/CAV, HL[0]])[1]) - this.yScale([RH/CAV, HL[0]])[0]*A;
 
@@ -185,9 +240,9 @@ class Tools {
 
       Context.beginPath();
 
-      Context.moveTo(24, .26*Y + ((HL[0] - (AY))*.30*Y)/(HL[0] - HL[HL.length - 1]) + .5);
+      Context.moveTo(24, (.15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1])) + 72.5);
 
-      Context.lineTo((Span[0]*.8)-48, .26*Y + ((HL[0] - (AY))*.30*Y)/(HL[0] - HL[HL.length - 1]) + .5);
+      Context.lineTo((Span[0]*.8)-48, (.15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1])) + 72.5);
 
       Context.stroke();
 
@@ -195,15 +250,15 @@ class Tools {
 
       Context.beginPath();
 
-      Context.moveTo((Span[0]*.8)-48, .26*Y + ((HL[0] - (AY))*.30*Y)/(HL[0] - HL[HL.length - 1]) + .5);
+      Context.moveTo((Span[0]*.8)-48, .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + 72.5);
 
-      Context.lineTo((Span[0]*.8)+8-48, .26*Y + ((HL[0] - (AY))*.30*Y)/(HL[0] - HL[HL.length - 1]) + .5);
+      Context.lineTo((Span[0]*.8)+8-48, .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + 72.5);
 
       Context.stroke();
 
       Context.font = `10.88px insvg`;
 
-      Context.fillText(AY, (Span[0]*.8)+20-48, .26*Y + ((HL[0] - (AY))*.30*Y)/(HL[0] - HL[HL.length - 1]) + 4);
+      Context.fillText(AY, (Span[0]*.8)+20-48, .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + 4 + 72);
     }
 
     Context.font = `10.88px insvg`;
