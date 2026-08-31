@@ -159,7 +159,7 @@ class Tools {
 
       Context.fillStyle = `#fff`;
 
-    Context.strokeStyle = `#1e1e1e`;
+      Context.strokeStyle = `#1e1e1e`;
 
       if (Clients.plotXSplit === `1D` && new Date(K[0]).getDate() === 1) {
 
@@ -178,31 +178,25 @@ class Tools {
 
       if (K[2].length > 0) {
 
-        //SVG[2].push([`line`, {id: `g${K[0]}`, x1: i*7.125 + .05, y1: .15*Y + ((HL[0] - K[2][0])*.35*Y)/(HL[0] - HL[HL.length - 1]), x2: i*7.125 + .05, y2: .15*Y + ((HL[0] - K[2][1])*.35*Y)/(HL[0] - HL[HL.length - 1]), stroke: (K[1][0] > K[1][1])? `#e3415d`: `#6bc679`, [`stroke-width`]: .95}]);
-        
         let OC = this.typen(this.coats(K[1]));
 
         OC.sort((A, B) => {return B - A});
         
-        //SVG[3].push([`rect`, {id: `g${K[0]}`, x: (i*7.125) - 2, y: .15*Y + ((HL[0] - OC[0])*.35*Y)/(HL[0] - HL[HL.length - 1]), width: 4.25, height: ((OC[0] - OC[1])*.35*Y)/(HL[0] - HL[HL.length - 1]), fill: (K[1][0] > K[1][1])? `#e3415d`: `#000`, stroke: (K[1][0] > K[1][1])? `#e3415d`: `#6bc679`, [`stroke-width`]: 1}]);
-        
-        //S//VG[10].push([`rect`, {x: (i*7.125) - 2, y: `${102 - (K[3]*100)/Vols[0]}%`, width: 4.25, height: `${(K[3]*100)/Vols[0] - 3}%`, fill: (K[1][0] > K[1][1])? `#e3415d`: `#000`, stroke: (K[1][0] > K[1][1])? `#e3415d`: `#6bc679`, [`stroke-width`]: 1}]);
+        //SVG[10].push([`rect`, {x: (i*7.125) - 2, y: `${102 - (K[3]*100)/Vols[0]}%`, width: 4.25, height: `${(K[3]*100)/Vols[0] - 3}%`, fill: (K[1][0] > K[1][1])? `#e3415d`: `#000`, stroke: (K[1][0] > K[1][1])? `#e3415d`: `#6bc679`, [`stroke-width`]: 1}]);
       
         Context.beginPath();
 
-        if (K[1][0] > K[1][1]) {
-
-          Context.strokeStyle = `#e3415d`;}     
-
-        else if (K[1][0] < K[1][1])  {
-
-          Context.strokeStyle = `#6bc679`;}
+        if (K[1][0] > K[1][1]) {Context.strokeStyle = `#e3415d`;} else if (K[1][0] < K[1][1])  {Context.strokeStyle = `#6bc679`;}
 
         Context.moveTo(i*7.125 + .05 +24, .15*Y + ((HL[0] - K[2][0])*.35*Y)/(HL[0] - HL[HL.length - 1])+72);
 
         Context.lineTo(i*7.125 + .05 +24, .15*Y + ((HL[0] - K[2][1])*.35*Y)/(HL[0] - HL[HL.length - 1])+72);
 
         Context.stroke();
+
+        let YVOL = (Span[1] - 48 -54)-(Span[1]*.80 - 48);
+
+        Vols = Vols.sort((A, B) => {return B - A});
 
         if (K[1][0] > K[1][1]) {
 
@@ -211,6 +205,8 @@ class Tools {
           Context.fillStyle = `#e3415d`;
 
           Context.fillRect(((i*7.125) - 2)+24, .15*Y + ((HL[0] - OC[0])*.35*Y)/(HL[0] - HL[HL.length - 1])+72, 4.25, ((OC[0] - OC[1])*.35*Y)/(HL[0] - HL[HL.length - 1])); 
+        
+          Context.fillRect(((i*7.125) - 2)+24, (Span[1] - 48 -56), 4.25, - (((K[3]*100)/Vols[0] - 3)/100)*YVOL); 
         }     
 
         else if (K[1][0] < K[1][1])  {
@@ -224,6 +220,8 @@ class Tools {
           Context.fill()
 
           Context.strokeRect(((i*7.125) - 2)+24, .15*Y + ((HL[0] - OC[0])*.35*Y)/(HL[0] - HL[HL.length - 1])+72, 4.25, ((OC[0] - OC[1])*.35*Y)/(HL[0] - HL[HL.length - 1]));      
+        
+          Context.strokeRect(((i*7.125) - 2)+24, (Span[1] - 48 -56), 4.25, - (((K[3]*100)/Vols[0] - 3)/100)*YVOL);
         }
       }
     });
