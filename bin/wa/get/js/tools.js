@@ -265,7 +265,11 @@ class Tools {
 
     let dataURL = Plane.toDataURL(`image/png`);
 
-    document.querySelector(`#do_mdl img`).setAttribute(`src`, dataURL)
+    document.querySelector(`#do_mdl img`).setAttribute(`src`, dataURL);
+
+    document.querySelector(`#tsnap`).innerHTML = `SOJAVA-${Arg[1].plot[0][0]}-${Arg[1].plot[0][1]}-${new Date().toISOString()}`;
+
+    document.querySelector(`#modal`).style.display = `flex`;
   }
 
   coats (types) { return JSON.stringify(types); }

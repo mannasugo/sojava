@@ -83,7 +83,17 @@ class Event {
 
       View.DOM([`#modal`, [Models.init.dataout()]]);
 
-      document.querySelector(`#modal`).style.display = `flex`;
+      //document.querySelector(`#modal`).style.display = `flex`;
+
+      if (document.querySelector(`#snap`)) {
+
+        this.listen([document.querySelector(`#snap`), `click`, S => {
+
+          document.querySelector(`#snap`).href = document.querySelector(`#do_mdl img`).getAttribute(`src`);//.setAttribute(`href`, document.querySelector(`#do_mdl img`).src);
+
+          document.querySelector(`#snap`).download = `${document.querySelector(`#tsnap`).innerHTML}.PNG`
+        }]);
+      }
 
       this.listen([document.querySelector(`#do_mdl svg`), `click`, S => {
 
@@ -106,9 +116,7 @@ class Event {
 
           Tools.plotSave([[document.querySelector(`#XA`).clientWidth + 68, document.querySelector(`#XA`).clientHeight], Arg, AZ]);
 
-          /*let G = document.querySelectorAll(`svg .g`), OM = [[]], SVG = [[], [], [], [], [], [], [], [], [], [], [], [], [], []];
-
-            Vols = Vols.sort((A, B) => {return B - A});
+          /*
 
             let tsz = AZ[1].sort((A, B) => {return B[0] - A[0]})[0][0];
 
