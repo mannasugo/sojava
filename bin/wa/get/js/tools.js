@@ -167,7 +167,7 @@ class Tools {
 
         Context.moveTo(i*7.12+24, 72);
 
-        Context.lineTo(i*7.12+24, Span[1]*.80 - 48);
+        Context.lineTo(i*7.12+24, Span[1]/*.80*/ - 48 -54);
 
         Context.stroke();
 
