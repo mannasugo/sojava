@@ -33,6 +33,16 @@ class Route {
 
     if (State.length === 4 && State[3] === ``) { 
 
+      View.DOM([`div`, [Models.init.boot()]]);
+
+      document.querySelector(`body`).style.overflowY = `hidden`;
+
+      document.querySelector(`body`).style.overflowX = `hidden`;
+
+      document.querySelector(`body`).style.background = `#000`;
+
+      /**
+
       io().on(`plotY`, Spot => {
 
         let Plot = {};
@@ -44,14 +54,14 @@ class Route {
           Clients.plot = Tools.coats(Plot)
         });
 
-        /*if (Clients.plot)*/ window.location = `/trade/USD_NOK`;
+        window.location = `/trade/USD_NOK`;
       });
+
+      **/
+
     }
 
-    if (State.length === 4 && State[3] === `earn`) {
-
-      
-    }
+    if (State.length === 4 && State[3] === `earn`) {}
 
     else if (this.State[3] === `trade`) {
 

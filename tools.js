@@ -667,10 +667,13 @@ class Tools {
 
               if (Value[0].toString().length > 13) {Value[0] = parseFloat(Value[0].toString().substr(0, 13))}
 
-              Obj.push([Value[0], [parseFloat(Value[1]), parseFloat(Value[4])], [parseFloat(Value[2]), parseFloat(Value[3])], parseFloat(Value[5])]);
+              if (Value[0].toString().length === 13) { 
+
+                Obj.push([Value[0], [parseFloat(Value[1]), parseFloat(Value[4])], [parseFloat(Value[2]), parseFloat(Value[3])], parseFloat(Value[5])]);
+              }
             });
 
-            Obj = Obj.sort((A, B) => {return A[0] - B[0]});
+            Obj = Obj.sort((A, B) => {return A[0] - B[0]});console.log(Obj[0], Obj[Obj.length-1])
 
             let AZ = [Obj[0][0], Obj[Obj.length - 1][0]];
 
