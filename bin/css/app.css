@@ -15,6 +15,13 @@
 }
 
 @font-face {
+  font-family: lft;
+  src: url(/wa/get/font/LFTEticaMono-Regular.ttf) format('truetype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
   font-family: qb;
   src: url(/wa/get/font/63e613c1e565b81f95046014_neworder-medium.otf) format('opentype');
   font-style: normal;
