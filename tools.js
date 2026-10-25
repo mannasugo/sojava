@@ -743,6 +743,20 @@ class Tools {
     return Plot24;
   }
 
+  markets () {
+
+    let State = {};
+
+    State[`fiat`] = {};
+
+    Constants.fiat.forEach(St => {
+
+      State.fiat[St[0]] = [];
+    });
+
+    return State;
+  }
+
   oldOpen (Arg) {
 
     let Open = {};
@@ -887,6 +901,30 @@ class Tools {
 
 let Constants = {
 
+  crypto: [
+    [[`ADA`, `USD`], 4, hold],
+    [[`AVAX`, `USD`], 2, hold],
+    [[`BCH`, `USD`], 2, hold],
+    [[`BNB`, `USD`], 3, hold],
+    [[`BTC`, `AUD`], 2, hold],
+    [[`BTC`, `CAD`], 2, hold],
+    [[`BTC`, `EUR`], 2, hold],
+    [[`BTC`, `USD`], 2, hold],
+    [[`BTC`, `USDT`], 2, hold],
+    [[`DOGE`, `USD`], 5, hold],
+    [[`DOT`, `USD`], 3, hold],
+    [[`ETH`, `BTC`], 5, hold],
+    [[`ETH`, `USD`], 2, hold],
+    [[`LTC`, `USD`], 2, hold],
+    [[`POL`, `USD`], 3, hold],
+    [[`POL`, `USDT`], 3, hold],
+    [[`SHIB`, `USD`], 8, hold],
+    [[`SOL`, `USD`], 2, hold],
+    [[`USDT`, `USD`], 5, hold],
+    [[`XRP`, `USD`], 5, hold],
+    [[`XTZ`, `USD`], 3, hold]
+  ],
+
   fiat: [
     [`AUD`, 5, hold, `australian dollar`, `AUD-USD`],
     [`CAD`, 5, hold, `canadian dollar`, `USD-CAD`],
@@ -904,33 +942,15 @@ let Constants = {
     [`ZAR`, 5, hold, `south african rand`, `USD-ZAR`]
   ],
 
-  plot: [
-    [[`ADA`, `USD`], 4, hold],
+  fx: [
     [[`AUD`, `USD`], 5, hold],
-    [[`AVAX`, `USD`], 2, hold],
-    [[`BCH`, `USD`], 2, hold],
-    [[`BNB`, `USD`], 3, hold],
-    [[`BTC`, `AUD`], 2, hold],
-    [[`BTC`, `CAD`], 2, hold],
-    [[`BTC`, `EUR`], 2, hold],
-    [[`BTC`, `USD`], 2, hold],
-    [[`BTC`, `USDT`], 2, hold],
-    [[`DOGE`, `USD`], 5, hold],
-    [[`DOT`, `USD`], 3, hold],
-    [[`ETH`, `BTC`], 5, hold],
-    [[`ETH`, `USD`], 2, hold],
     [[`EUR`, `CAD`], 5, hold],
     [[`EUR`, `CHF`], 5, hold],
     [[`EUR`, `USD`], 5, hold],
     //[[`FDUSD`, `USD`], 5, hold],
     [[`GBP`, `USD`], 5, hold],
-    [[`LTC`, `USD`], 2, hold],
     [[`NZD`, `USD`], 5, hold],
     [[`NZD`, `JPY`], 5, hold],
-    [[`POL`, `USD`], 3, hold],
-    [[`POL`, `USDT`], 3, hold],
-    [[`SHIB`, `USD`], 8, hold],
-    [[`SOL`, `USD`], 2, hold],
     [[`USD`, `CAD`], 5, hold],
     [[`USD`, `CHF`], 5, hold],
     [[`USD`, `CNY`], 5, hold],
@@ -939,11 +959,8 @@ let Constants = {
     [[`USD`, `KES`], 5, hold],
     [[`USD`, `NOK`], 5, hold],
     [[`USD`, `SEK`], 5, hold],
-    [[`USD`, `ZAR`], 5, hold],
+    [[`USD`, `ZAR`], 5, hold]
     //[[`USDC`, `USD`], 5, hold],
-    [[`USDT`, `USD`], 5, hold],
-    [[`XRP`, `USD`], 5, hold],
-    [[`XTZ`, `USD`], 3, hold]
   ], 
 
   tokens: [
@@ -966,6 +983,8 @@ let Constants = {
     [`XRP`, 5, hold, `ripple`, 0]
   ]
 }
+
+Constants.plot = Constants.fx.concat(Constants.crypto);
 
 module.exports = {
 

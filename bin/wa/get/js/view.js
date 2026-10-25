@@ -61,16 +61,39 @@ let Models = {
 
   init: {
 
-    boot: () => {
+    boot: (Arg) => {
 
-      let DOM = [[]];
+      let DOM = [[], [], []];
 
       let Desk = [`crypto`, `forex`, `commodities`];
 
+      let Columns = {1: [[`pair`, 30], [`rate`, 20, true], [`rate/24H`, 10, true], [`vol. USD`, 15, true], [`vol/24H`, 10, true], [`liquidity`, 15, true]]};
+
+      Columns[1].forEach(Feat => {
+
+        DOM[1].push([`div`, {style: {width: `${Feat[1]}%`}}, 
+          [[`span`, {style: {color: `#8e8e8e`, overflow: `hidden`, [`text-align`]: (Feat[2])? `right`: `left`, [`text-overflow`]: `ellipsis`, [`text-transform`]: `uppercase`, [`white-space`]: `nowrap`}}, Feat[0]]]]);
+      });
+
       Desk.forEach(a => {
 
-        DOM[0].push([`a`, {id: ``, href: `javascript:;`, class: `_gxM _geQ`, style: {background: `#0b0b48 `, [`border-bottom`]: `1px solid #353535`, color: `#fff`, [`font-family`]: `aspg`, [`font-size`]: `${8.88}px`, padding: `${6}px ${12}px`}}, 
+        DOM[0].push([`a`, {id: ``, href: `javascript:;`, class: `_gxM _geQ`, style: {background: `#0b0b48 `, [`border-top`]: `1px solid #393939ad`, color: `#fff`, [`font-family`]: `aspg`, [`font-size`]: `${8.88}px`, padding: `${6}px ${12}px`}}, 
           [[`span`, {style: {[`text-transform`]: `uppercase`}}, a]]])
+      });
+
+      Arg.markets.forex.sort((A, B) => {return A - B}).forEach((Stat, A) => {
+
+        DOM[2].push([`div`, {id: Stat[0], class: `_geQ _gxM`, style: {background: (A%2 === 1)? `#8888881c`: `none`,  padding: `${6}px ${12}px`}}, 
+          [[`div`, {class: `_geQ _gxM`, style: {[`width`]: `${35}%`}}, 
+            [[`img`, {src: `/wa/get/svg/${Constants.SVG[Stat[0][0]]}.svg`, style: {height: `${16}px`, [`max-width`]: `${16}px`, transform: `translateX(${0}px)`}}],
+            [`img`, {src: `/wa/get/svg/${Constants.SVG[Stat[0][1]]}.svg`, style: {height: `${16}px`,[`max-width`]: `${16}px`, transform: `translateX(${-3.6667}px)`}}], 
+            [`a`, {href: `/trade/${Stat[0][0]}_${Stat[0][1]}`, class: `_gxM`, style: {[`align-items`]: `baseline`, color: `#fff`, display: `flex`, [`font-family`]: `insvg`, [`margin-left`]: `${6}px`}}, 
+              [[`span`, {style: {[`font-size`]: `${10}px`, [`font-weight`]: 300, overflow: `hidden`, [`text-overflow`]: `ellipsis`, [`text-transform`]: `uppercase`}}, `${Stat[0][0]}`], 
+              [`span`, {style: {color: `#8e8e8e`, [`font-size`]: `${9}px`, [`font-weight`]: 300, overflow: `hidden`, [`text-overflow`]: `ellipsis`, [`text-transform`]: `uppercase`}}, `/${Stat[0][1]}`]]]]], 
+          [`div`, {style: {width: `${25}%`}}, 
+            [[`span`, {id: `COST`, style: {[`font-family`]: `insvg`, [`font-size`]: `${10.48}px`,[`font-weight`]: 300, [`letter-spacing`]: `${.25}px`, [`text-align`]: `right`}}, ``]]], 
+          [`div`, {style: {width: `${40}%`}}, 
+            [[`span`, {id: `MOD`, style: {color: `#02ff02`, [`font-family`]: `insvg`, [`font-size`]: `${10.48}px`, [`font-weight`]: 300, [`letter-spacing`]: `${.25}px`, [`text-align`]: `right`}}, ``]]]]]);
       });
 
       return [
@@ -85,21 +108,25 @@ let Models = {
               [[`a`, {id: `yield`, href: `/earn`, style: {background: `#00ff001a`, [`border-radius`]: `${16}px`, color: `#6bc679`, display: `none`, [`font-family`]: `aspg`, [`font-size`]: `${9.88}px`, padding: `${0} ${16}px`}}, `earn`], 
                 (!Clients.mug)? [`a`, {id: `modalMug`, href: `javascript:;`, style: {[`align-content`]: `center`, [`margin-left`]: `${12}px`}}, 
                   [[`svg`, {viewbox: `0 0 24 24`, style: {display: `flex`, height: `${23}px`, width: `${23}px`}}, 
-                    [[`circle`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 1, cx: 12, cy: 12, r: 10}], 
                     [`circle`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 1, cx: 12, cy: 10, r: 3}],
-                    [`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 1, d: `M4.5,18 A3,1 1 1,1 19.5,18`}]]]]]: []]]]]]],
+                    [`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 1, d: `M4.5,18 A3,1 1 1,1 19.5,18`}]]]]: []]]]]]],
         /*[`div`, {id: `collapsible`, style: {[`boder-bottom`]: `${1}px solid #353535`, width: `${100}%`}}, 
           [[`div`, {id: `faves`, class: `_gxM _geQ`, style: {[`border-bottom`]: `${1}px solid #353535`, cursor: `grab`, [`font-size`]: `${11}px`}}, Models.faveplots()]]]*/, 
+        [`section`, {}, 
+          [[`div`, {id: ``, style: {[`border-bottom`]: `${1}px solid #353535`, width: `${100}%`}}, 
+            [[`div`, {class: `_gxM _geQ`, style: {[`font-size`]: `${11}px`}}, 
+              [[`div`, {style: {[`border-right`]: `1px solid #353535`, [`font-weight`]: 300}},
+                [[`a`, {id: ``, href: `javascript:;`, class: `_gxM _geQ`, style: {background: `#242471`, color: `#fff`, display: `flex`, [`font-family`]: `aspg`, [`font-size`]: `${8.88}px`, padding: `${6}px ${12}px`}}, 
+                  [[`span`, {}, `SJV-FOREX`],
+                  [`svg`, {viewbox: `0 0 24 24`, style: {height: `${8}px`, [`margin-left`]: `${10}px`, width: `${8}px`}}, 
+                    [[`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 2, d: `M0 6 12 18 24 6`}]]]]], 
+                [`div`, {id: ``, style: {background: `#000`, [`brder-right`]: `1px solid #353535`, top: `${37}px`, display: `none`, position: `absolute`, right: `${-1}px`, width: `${100}%`, [`z-index`]: 36}}, DOM[0]]]]]]]]]],
         [`section`, {class: `_gxM`, style: {height: `${100}%`, width: `${100}%`}}, 
-          [[`div`, {id: `.XA`, style: {width: `${100}%`}},
-            [[`div`, {id: ``, style: {[`border-bottom`]: `${1}px solid #353535`, width: `${100}%`}}, 
-              [[`div`, {class: `_gxM _geQ`, style: {[`font-size`]: `${11}px`}}, 
-                [[`div`, {style: {[`border-right`]: `1px solid #353535`, [`font-weight`]: 300}},
-                  [[`a`, {id: ``, href: `javascript:;`, class: `_gxM _geQ`, style: {background: `#242471`, color: `#fff`, display: `flex`, [`font-family`]: `aspg`, [`font-size`]: `${8.88}px`, padding: `${6}px ${12}px`}}, 
-                    [[`span`, {}, `SJV-FOREX`],
-                    [`svg`, {viewbox: `0 0 24 24`, style: {height: `${8}px`, [`margin-left`]: `${10}px`, width: `${8}px`}}, 
-                      [[`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 2, d: `M0 6 12 18 24 6`}]]]]], 
-                  [`div`, {id: ``, style: {background: `#000`, [`border-right`]: `1px solid #353535`, top: `${37}px`, display: `none`, position: `absolute`, right: `${-1}px`, width: `${100}%`, [`z-index`]: 36}}, DOM[0]]]]]]]]]]]]]]      
+          [[`div`, {id: `XA`, style: {wdth: `${100}%`}},
+            [[`div`, {style: {margin: `${6}px ${12}px ${0}`}}, 
+              [[`div`, {class: `_gxM _geQ`, style: {[`font-family`]: `aspg`, [`font-size`]: `${7.88}px`}}, DOM[1]]]], 
+            [`div`, {id: ``, style: {[`max-height`]: `${300}px`, [`overflow-y`]: `scroll`, [`scrollbar-width`]: `none`}}, DOM[2]]]], 
+          [`div`, {id: `XB`, style: {[`border-left`]: `${1}px solid #353535`, height: `${100}%`}}, ]]]]]    
     },
 
     dataout: (Arg) => {

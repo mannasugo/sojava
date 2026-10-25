@@ -1,0 +1,65 @@
+https://www.youtube.com/watch?v=lEn_-uMm3IU
+
+https://www.youtube.com/watch?v=VxwBkGbiJfw&pp=0gcJCS8MAYcqIYzv
+https://www.youtube.com/watch?v=hP6pukpy8pg
+https://www.youtube.com/watch?v=iU6pMzbVa1s
+https://www.youtube.com/watch?v=lEn_-uMm3IU
+https://www.youtube.com/watch?v=FDAhf0jqWnI
+https://www.youtube.com/watch?v=xErfCZIFiF4&pp=0gcJCS8MAYcqIYzv
+https://www.youtube.com/watch?v=_0Tp9giI1j0
+https://www.youtube.com/watch?v=ORguuGLpSF0
+
+105.161.136.90
+162.35.162.96 Q4ugvEcx7csJA
+
+{
+  "txId": "49786c43b945fd2681159da9c7ee061addd8e25d006843b8201b916b6104001d",
+  "blockHeight": 964898,
+  "blockPosition": 456,
+  "mempool": false,
+  "mempoolTime": null,
+  "time": 1788188620,
+  "fee": 672,
+  "size": 249,
+  "weight": 669,
+  "rbf": false,
+  "inputs": [
+    {
+      "coinbase": false,
+      "txid": "6967319de7caff103f33adaeffdd4b28115822e3c98299c77dabb2376b146367",
+      "output": 1,
+      "sigscript": "16001421a1ab72f0fc271c796c5f9c6c1ca85dfad6dd6c",
+      "sequence": 4294967280,
+      "pkscript": "a914c1ce72b92e50805dd815076ceda9f1e46a5e917c87",
+      "value": 8127,
+      "address": "3KMmeqPeQcngyTehdfSwsGqvxfU7J7qtc8",
+      "witness": [
+        "304402205947debc5d50eb69a27bb21b788067505db2862db41ce139d56d7baf32d10ccd02205342b29fbcfa2de045a3d739f589880498f24bcf38d1c59ddfa321fad3bfd8da01",
+        "03be89aa76c2d44294fa6536e120c01788181a8af518c937db64d5351876c1187d"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "address": "1BDEtH9AufT4pZiJuaVuQ4G5RvXwKPYfwa",
+      "pkscript": "76a9147001d6d90b533cd84976aa9639e1bdd8178a8be188ac",
+      "value": 6728,
+      "spent": true
+    },
+    {
+      "address": "3KMmeqPeQcngyTehdfSwsGqvxfU7J7qtc8",
+      "pkscript": "a914c1ce72b92e50805dd815076ceda9f1e46a5e917c87",
+      "value": 727,
+      "spent": true
+    }
+  ],
+  "version": 1,
+  "locktime": 0,
+  "deleted": false,
+  "txid": "49786c43b945fd2681159da9c7ee061addd8e25d006843b8201b916b6104001d",
+  "block": {
+    "height": 964898,
+    "mempool": false,
+    "position": 456
+  }
+}

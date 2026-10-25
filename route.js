@@ -115,6 +115,12 @@ class Route {
                 }
               }
 
+              if (Pulls.pull === `markets`) {
+
+                Arg[1].end(Tools.coats({
+                  markets: {crypto: Constants.crypto, forex: Constants.fx}}));
+              }
+
               if (Pulls.pull === `mug`) { 
 
                 if (Pulls.flag === `emailAvail`) {
@@ -223,7 +229,13 @@ class Route {
                   Old[1] = Tools.oldSwap([Raw, Pulls.mug])[S.plot[0].toString().replace(`,`, `-`)];
                 }
 
-                Arg[1].end(Tools.coats({ago: Tools.plot24(), incoming: Via, old: Old, ox: OX, plot: S.plot, synom: [Tools.synoms()[S.plot[0][0]][3], Tools.synoms()[S.plot[0][1]][3]], 
+                Arg[1].end(Tools.coats({
+                  ago: Tools.plot24(), 
+                  incoming: Via,
+                  markets: Tools.markets() , 
+                  old: Old, 
+                  ox: OX, 
+                  plot: S.plot, synom: [Tools.synoms()[S.plot[0][0]][3], Tools.synoms()[S.plot[0][1]][3]], 
                   wallets: Client.wallets, XY: Tools.plotXY([S.plot[0], Pulls.splitX, Pulls.x, Pulls.ts, Pulls.tsDay])}));
               }
 

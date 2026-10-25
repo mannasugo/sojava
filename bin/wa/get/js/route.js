@@ -33,13 +33,27 @@ class Route {
 
     if (State.length === 4 && State[3] === ``) { 
 
-      View.DOM([`div`, [Models.init.boot()]]);
+      let XHR = []; 
 
-      document.querySelector(`body`).style.overflowY = `hidden`;
+      XHR[0] = Tools.pull([
+        `/json/web/`, {
+          mug: (Clients.mug) ? Clients.mug: false,
+          pull: `markets`}]);
 
-      document.querySelector(`body`).style.overflowX = `hidden`;
+      XHR[0].onload = () => {
 
-      document.querySelector(`body`).style.background = `#000`;
+        XHR[1] = Tools.typen(XHR[0].response);
+
+        View.DOM([`div`, [Models.init.boot(XHR[1])]]);
+
+        document.querySelector(`body`).style.overflowY = `hidden`;
+
+        document.querySelector(`body`).style.overflowX = `hidden`;
+
+        document.querySelector(`body`).style.background = `#000`;
+
+        Event.boot();
+      };
 
       /**
 
