@@ -20,6 +20,51 @@ class Event {
 
   /** **/
 
+  pace (Arg) {
+
+    io().on(`plotY`, Spot => {
+
+      let Plot = {};
+
+      Spot.forEach(AB => {
+
+        Plot[AB[0]] = [AB[1]]; 
+
+        Clients.plot = Tools.coats(Plot)
+
+        if (document.querySelector(`#${AB[0]}`)) {
+
+          document.querySelectorAll(`#${AB[0]} #COST`).forEach(A => {A.innerHTML = AB[1];});
+        }
+        
+        let P24 = [];
+
+        Arg.ago[AB[0]].forEach(XY => {
+
+          if (XY[1] > (new Date().valueOf() - 3600000*24) - 3000 && XY[1] < (new Date().valueOf() - 3600000*24) + 3000) P24.push(XY);
+        });
+
+        if (P24.length > 0) {
+
+          if (document.querySelector(`#${AB[0]} #DIFF`)) {
+
+            document.querySelectorAll(`#${AB[0]} #DIFF`).forEach(A => {
+
+              A.innerHTML = AB[1] - P24[0][0];
+
+              A.style.color = (AB[1] > parseFloat(P24[0][0]))? `#519c58`: `#e3415d`;
+            });
+          }
+
+          if (document.querySelector(`#${AB[0]} #MOD`)) document.querySelectorAll(`#${AB[0]} #MOD`).forEach( A => {A.innerHTML = `${(((AB[1] - P24[0][0])/AB[1])*100).toFixed(2)}%`;});
+
+          if (document.querySelector(`#${AB[0]} #MOD`)) document.querySelectorAll(`#${AB[0]} #MOD`).forEach( A => {A.style.color = (AB[1] > parseFloat(P24[0][0]))? /*`#02ff02`*/ `#519c58`: `#e3415d`;});
+        }
+      });
+    });
+
+  }
+
   app (Arg) {
 
     io().on(`plotY`, Spot => {

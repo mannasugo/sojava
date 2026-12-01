@@ -67,7 +67,7 @@ let Models = {
 
       let Desk = [`crypto`, `forex`, `commodities`];
 
-      let Columns = {1: [[`pair`, 30], [`rate`, 20, true], [`rate/24H`, 10, true], [`vol. USD`, 15, true], [`vol/24H`, 10, true], [`liquidity`, 15, true]]};
+      let Columns = {1: [[`pair`, 30], [`price`, 20, true], [`diff`, 15, true], [`diff/24H`, 10, true], [`vol. USD`, 15, true], [`vol/24H`, 10, true]]};
 
       Columns[1].forEach(Feat => {
 
@@ -83,17 +83,23 @@ let Models = {
 
       Arg.markets.forex.sort((A, B) => {return A - B}).forEach((Stat, A) => {
 
-        DOM[2].push([`div`, {id: Stat[0], class: `_geQ _gxM`, style: {background: (A%2 === 1)? `#8888881c`: `none`,  padding: `${6}px ${12}px`}}, 
-          [[`div`, {class: `_geQ _gxM`, style: {[`width`]: `${35}%`}}, 
+        DOM[2].push([`div`, {id: `${Stat[0][0]}-${Stat[0][1]}`, class: `_geQ _gxM`, style: {background: (A%2 === 1)? `#8888881c`: `none`,  padding: `${6}px ${6}px`}}, 
+          [[`div`, {class: `_geQ _gxM`, style: {[`width`]: `${30}%`}}, 
             [[`img`, {src: `/wa/get/svg/${Constants.SVG[Stat[0][0]]}.svg`, style: {height: `${16}px`, [`max-width`]: `${16}px`, transform: `translateX(${0}px)`}}],
             [`img`, {src: `/wa/get/svg/${Constants.SVG[Stat[0][1]]}.svg`, style: {height: `${16}px`,[`max-width`]: `${16}px`, transform: `translateX(${-3.6667}px)`}}], 
             [`a`, {href: `/trade/${Stat[0][0]}_${Stat[0][1]}`, class: `_gxM`, style: {[`align-items`]: `baseline`, color: `#fff`, display: `flex`, [`font-family`]: `insvg`, [`margin-left`]: `${6}px`}}, 
               [[`span`, {style: {[`font-size`]: `${10}px`, [`font-weight`]: 300, overflow: `hidden`, [`text-overflow`]: `ellipsis`, [`text-transform`]: `uppercase`}}, `${Stat[0][0]}`], 
               [`span`, {style: {color: `#8e8e8e`, [`font-size`]: `${9}px`, [`font-weight`]: 300, overflow: `hidden`, [`text-overflow`]: `ellipsis`, [`text-transform`]: `uppercase`}}, `/${Stat[0][1]}`]]]]], 
-          [`div`, {style: {width: `${25}%`}}, 
+          [`div`, {style: {width: `${20}%`}}, 
             [[`span`, {id: `COST`, style: {[`font-family`]: `insvg`, [`font-size`]: `${10.48}px`,[`font-weight`]: 300, [`letter-spacing`]: `${.25}px`, [`text-align`]: `right`}}, ``]]], 
-          [`div`, {style: {width: `${40}%`}}, 
-            [[`span`, {id: `MOD`, style: {color: `#02ff02`, [`font-family`]: `insvg`, [`font-size`]: `${10.48}px`, [`font-weight`]: 300, [`letter-spacing`]: `${.25}px`, [`text-align`]: `right`}}, ``]]]]]);
+          [`div`, {style: {width: `${15}%`}}, 
+            [[`span`, {id: `DIFF`, style: {color: `#02ff02`, [`font-family`]: `insvg`, [`font-size`]: `${10.48}px`, [`font-weight`]: 300, [`letter-spacing`]: `${.25}px`, [`text-align`]: `right`}}, ``]]], 
+          [`div`, {style: {width: `${10}%`}}, 
+            [[`span`, {id: `MOD`, style: {color: `#02ff02`, [`font-family`]: `insvg`, [`font-size`]: `${10.48}px`, [`font-weight`]: 300, [`letter-spacing`]: `${.25}px`, [`text-align`]: `right`}}, ``]]], 
+          [`div`, {style: {width: `${15}%`}}, 
+            [[`span`, {id: ``, style: {color: `#02ff02`, [`font-family`]: `insvg`, [`font-size`]: `${10.48}px`, [`font-weight`]: 300, [`letter-spacing`]: `${.25}px`, [`text-align`]: `right`}}, ``]]], 
+          [`div`, {style: {width: `${10}%`}}, 
+            [[`span`, {id: ``, style: {color: `#02ff02`, [`font-family`]: `insvg`, [`font-size`]: `${10.48}px`, [`font-weight`]: 300, [`letter-spacing`]: `${.25}px`, [`text-align`]: `right`}}, ``]]]]]);
       });
 
       return [
@@ -113,20 +119,33 @@ let Models = {
         /*[`div`, {id: `collapsible`, style: {[`boder-bottom`]: `${1}px solid #353535`, width: `${100}%`}}, 
           [[`div`, {id: `faves`, class: `_gxM _geQ`, style: {[`border-bottom`]: `${1}px solid #353535`, cursor: `grab`, [`font-size`]: `${11}px`}}, Models.faveplots()]]]*/, 
         [`section`, {}, 
-          [[`div`, {id: ``, style: {[`border-bottom`]: `${1}px solid #353535`, width: `${100}%`}}, 
+          [[`div`, {class: `_gxM`, style: {[`border-bottom`]: `${1}px solid #353535`, width: `${100}%`}}, 
             [[`div`, {class: `_gxM _geQ`, style: {[`font-size`]: `${11}px`}}, 
               [[`div`, {style: {[`border-right`]: `1px solid #353535`, [`font-weight`]: 300}},
                 [[`a`, {id: ``, href: `javascript:;`, class: `_gxM _geQ`, style: {background: `#242471`, color: `#fff`, display: `flex`, [`font-family`]: `aspg`, [`font-size`]: `${8.88}px`, padding: `${6}px ${12}px`}}, 
                   [[`span`, {}, `SJV-FOREX`],
                   [`svg`, {viewbox: `0 0 24 24`, style: {height: `${8}px`, [`margin-left`]: `${10}px`, width: `${8}px`}}, 
                     [[`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 2, d: `M0 6 12 18 24 6`}]]]]], 
-                [`div`, {id: ``, style: {background: `#000`, [`brder-right`]: `1px solid #353535`, top: `${37}px`, display: `none`, position: `absolute`, right: `${-1}px`, width: `${100}%`, [`z-index`]: 36}}, DOM[0]]]]]]]]]],
+                [`div`, {id: ``, style: {background: `#000`, [`brder-right`]: `1px solid #353535`, top: `${37}px`, display: `none`, position: `absolute`, right: `${-1}px`, width: `${100}%`, [`z-index`]: 36}}, DOM[0]]]]]], 
+            [`div`, {class: `_gZz`}, 
+              [[`div`, {class: `_gxM`, style: {background: `#6bc679`, [`border-left`]: `${1}px solid #353535`, height: `${100}%`}}, 
+                [[`a`, {id: `modalWallet`, href: `javascript:;`, class: `_gxM _geQ`, style: {[`align-self`]: `center`, display: `flex`, hight: `${24}px`, margin: `${6}px ${12}px`, wdth: `${24}px`}}, 
+                  [[`svg`, {viewbox: `0 0 24 24`, style: {height: `${10}px`, [`margin-right`]: `${4}px`, width: `${10}px`}}, 
+                    [[`path`, {fill: `none`, stroke: `#000`, [`stroke-width`]: 2, d: `M12 0 12 22 M3 22 21 22 M4 12 12 22 20 12`}]]], 
+                      [`span`, {style: {color: `#000`, [`font-size`]: `${9.88}px`, [`text-transform`]: `uppercase`}}, `reserve`]]]]]]]]]]],
         [`section`, {class: `_gxM`, style: {height: `${100}%`, width: `${100}%`}}, 
           [[`div`, {id: `XA`, style: {wdth: `${100}%`}},
             [[`div`, {style: {margin: `${6}px ${12}px ${0}`}}, 
               [[`div`, {class: `_gxM _geQ`, style: {[`font-family`]: `aspg`, [`font-size`]: `${7.88}px`}}, DOM[1]]]], 
-            [`div`, {id: ``, style: {[`max-height`]: `${300}px`, [`overflow-y`]: `scroll`, [`scrollbar-width`]: `none`}}, DOM[2]]]], 
-          [`div`, {id: `XB`, style: {[`border-left`]: `${1}px solid #353535`, height: `${100}%`}}, ]]]]]    
+            [`div`, {id: ``, style: {[`max-height`]: `${40}%`, [`overflow-y`]: `scroll`, [`scrollbar-width`]: `none`}}, DOM[2]]]], 
+          [`div`, {id: `XB`, style: {[`border-left`]: `${1}px solid #353535`, height: `${100}%`}}, ]]],  
+        [`div`, {style: {background: `#000`, [`border-top`]: `${1}px solid #6a6a6a`, bottom: 0, height: `${30}px`, padding: `${0}px ${12}px`, position: `absolute`, width: `${100}%`, [`z-index`]: 11}}, 
+          [[`div`, {class: `_gxM _geQ`}, 
+            [[`div`, {class: `_eYG`}], 
+            [`div`, {class: `_gZZ`}, 
+              [[`div`, {class: `_geQ _gxM`}, 
+                [[`span`, {class: `v202612011419`, style: {height: `${13}px`, width: `${13}px`}}], 
+                [`span`, {style: {color: `#959595`, [`font-size`]: `${9.88}px`, [`margin-left`]: `${8}px`}}, `Inspired by World of Walker`]]]]]]]]]]]    
     },
 
     dataout: (Arg) => {
@@ -147,8 +166,7 @@ let Models = {
               [[`svg`, {id: ``, viewbox: `0 0 24 24`, style: {cursor: `pointer`, height: `${14}px`, [`margin-right`]: `${6}px`, width: `${14}px`}}, 
                 [[`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 1, d: `M2 20 22 20 22 4 2 4z M5 2 12 2`}], 
                 [`circle`, {stroke: `#fff`, cx: 12, cy: 12, r: 5}]]], 
-              [`span`, {style: {[`font-family`]: `aspg`, [`font-size`]: `${7.88}px`}}, `DOWNLOAD`]]]]]]]]];
-
+              [`span`, {style: {[`font-family`]: `aspg`, [`font-size`]: `${7.88}px`}}, `DOWNLOAD`]]]]]]]]]; 
     },
 
     detail: (Arg) => {
@@ -384,24 +402,24 @@ let Models = {
 
     for (let fave in Tools.typen(Clients.faveplots)) {
 
-            let DOM2 = [];
+      let DOM2 = [];
 
-            Tools.typen(Clients.faveplots)[fave].forEach(b => {
+      Tools.typen(Clients.faveplots)[fave].forEach(b => {
 
                 DOM2.push([`div`, {id: `${fave}-${b}`, class: `_gxM _geQ`, style: {[`align-items`]: `baseline`, [`margin-left`]: `${12}px`}}, 
                     [
                         [`a`, {href: `/trade/${fave}_${b}`, style: {color: `#fff`, [`font-family`]: `insvg`, [`letter-spacing`]: `${.88}px`, [`white-space`]: `nowrap`}}, `${fave}/${b}`],
                         [`span`, {id: `COST`, style: {[`letter-spacing`]: `${.65}px`, [`font-family`]: `insvg`, [`font-size`]: `${10.48}px`, [`margin`]: `${0}px ${6}px ${0}px`}}, /*`${parseFloat(Tools.typen(Clients.plot)[`${fave}-${b}`][0]).toLocaleString()}`*/],
                         [`span`, {id: `MOD`, style: {[`letter-spacing`]: `${.65}px`, [`font-family`]: `insvg`, [`font-size`]: `${10.48}px`}}, ``]]]);
-            });
+      });
 
-            DOM.push([`section`, {class: `_gxM`, style: {[`border-right`]: `${1}px solid #353535`, [`font-size`]: `${10.08}px`}}, 
+      DOM.push([`section`, {class: `_gxM`, style: {[`border-right`]: `${1}px solid #353535`, [`font-size`]: `${10.08}px`}}, 
                 [[`div`, {class: `_gxM _geQ`, style: {[`align-items`]: `baseline`, [`ltter-spacing`]: 0, padding: `${2}px ${12}px`}}, 
                     [
                         [`img`, {src: `/wa/get/svg/${Constants.SVG[fave]}.svg`, style: {[`align-self`]: `center`, [`height`]: `${12}px`, [`width`]: `${12}px`}}],
                         [`span`, {style: {[`font-family`]: `insvg`, [`margin-left`]: `${10}px`}}, fave], 
                         [`div`, {class: `_gxM`}, DOM2]]]]]);
-        }
+    }
 
     return DOM;
   }, 
@@ -1048,8 +1066,8 @@ let Models = {
                 [[`svg`, {id: ``, viewbox: `0 0 24 24`, style: {[`align-self`]: `center`, cursor: `pointer`, display: `flex`, height: `${14}px`, width: `${14}px`}}, 
                   [[`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 2, d: `M0 12 24 12 M23 4 23 20 M12 4 23 12 12 20`}]]]]]]], 
             this.inputSwap(Arg.plot)]]]], 
-                    [`div`, {style: {background: `#000`, [`border-top`]: `${1}px solid #6a6a6a`, bottom: 0, height: `${30}px`, padding: `${0}px ${12}px`, position: `absolute`, width: `${100}%`, [`z-index`]: 11}}, 
-                        [[`div`, {class: `_gxM _geQ`}, []]]], 
+        [`div`, {style: {background: `#000`, [`border-top`]: `${1}px solid #6a6a6a`, bottom: 0, height: `${30}px`, padding: `${0}px ${12}px`, position: `absolute`, width: `${100}%`, [`z-index`]: 11}}, 
+          [[`div`, {class: `_gxM _geQ`}, []]]], 
                     [`div`, {id: `modal`, style: {background: `#000000ab`, display: `none`, height: `${100}%`, position: `absolute`, width: `${100}%`, [`z-index`]: 56}}, ],
                     [`div`, {id: `top`, style: {background: ``, bottom: 0, display: `none`, position: `fixed`, top: 0, width: `${100}%`, [`z-index`]: 18}}]]];  
   }

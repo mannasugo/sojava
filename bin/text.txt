@@ -649,6 +649,8 @@ daniel@jnncpa.com
 "254716549777"
 254115070913
 
+i'll hold every celebrity to a political standard i hold my standard celebrity(KDOT) to. measured/infrequent and targeted political insight.
+
 json: {"email":"mannasugo@gmail.com","lock":"a1b16e16fb483b9f51d7e3d0c1c953d0","md":"e55051e75a089b614bc043a01736f65a","stamp":1765886148729}
 *************************** 2. row ***************************
 json: {"email":"wralingsjerry31@gmail.com","lock":"027ad1e82aa7d30b0c7caf38ae468b2e","md":"2ea9ad0e92e5d83439890b619a7e8991","stamp":1766501906189}

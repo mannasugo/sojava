@@ -70,11 +70,11 @@ class Tools {
 
     Context.fillStyle = `#fff`;
 
-    Context.font = `10.88pt aspg`;
+    Context.font = `10.88pt gt`;
 
     Context.fillText(`SJV – SOJAVA:${Arg[1].plot[0][0]}–${Arg[1].plot[0][1]} ${Clients.plotXSplit} –`, 24, 24);
 
-    Context.font = `8.88pt aspg`;
+    Context.font = `8.88pt gt`;
 
     Context.fillText(`By Anonymous ${new Date().toGMTString()}`, 24, 48);
 
@@ -259,7 +259,7 @@ class Tools {
       Context.fillText(AY, (Span[0]*.8)+20-48, .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + 4 + 72);
     }
 
-    Context.font = `10.88px insvg`;
+    Context.font = `10.88px gt`;
 
     Context.fillText(`https://sojava.xyz/trade/${Arg[1].plot[0][0]}_${Arg[1].plot[0][1]}`, 24, Span[1] - 24);
 

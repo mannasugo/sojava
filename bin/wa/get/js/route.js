@@ -52,7 +52,7 @@ class Route {
 
         document.querySelector(`body`).style.background = `#000`;
 
-        Event.boot();
+        Event.pace(XHR[1]);
       };
 
       /**
@@ -74,8 +74,6 @@ class Route {
       **/
 
     }
-
-    if (State.length === 4 && State[3] === `earn`) {}
 
     else if (this.State[3] === `trade`) {
 

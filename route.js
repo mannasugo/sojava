@@ -118,7 +118,7 @@ class Route {
               if (Pulls.pull === `markets`) {
 
                 Arg[1].end(Tools.coats({
-                  markets: {crypto: Constants.crypto, forex: Constants.fx}}));
+                  markets: {ago: Tools.plot24(), crypto: Constants.crypto, forex: Constants.fx}}));
               }
 
               if (Pulls.pull === `mug`) { 
