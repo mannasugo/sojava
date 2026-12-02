@@ -118,7 +118,7 @@ class Route {
               if (Pulls.pull === `markets`) {
 
                 Arg[1].end(Tools.coats({
-                  markets: {ago: Tools.plot24(), crypto: Constants.crypto, forex: Constants.fx}}));
+                  ago: Tools.plot24(), markets: { crypto: Constants.crypto, forex: Constants.fx}}));
               }
 
               if (Pulls.pull === `mug`) { 
@@ -588,7 +588,7 @@ class Route {
 
         let YValue = [];
 
-        for (let plot in Tools.Y) {YValue.push([plot, Tools.Y[plot]])}
+        for (let plot in Tools.Y) {YValue.push([plot, Tools.Y[plot]])}//console.log(YValue)
 
         App.emit(`plotY`, YValue);
 
