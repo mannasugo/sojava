@@ -30,7 +30,7 @@ class Event {
 
         Plot[AB[0]] = [AB[1]]; 
 
-        Clients.plot = Tools.coats(Plot)
+        Clients.plot = Tools.coats(Plot);
 
         if (document.querySelector(`#${AB[0]}`)) {
 
