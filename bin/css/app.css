@@ -8,6 +8,20 @@
 }
 
 @font-face {
+    font-family: 'ibm';
+    font-style: normal;
+    font-weight: normal;
+    src: local('IBM Plex Mono Regular'), url('/wa/get/font/IBMPlexMono-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-family: taa;
+  src: url(/wa/get/font/taa.ttf) format('truetype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
   font-display: swap;
   font-family: gt;
   font-style: normal;

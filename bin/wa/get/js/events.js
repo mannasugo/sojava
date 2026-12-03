@@ -56,6 +56,13 @@ class Event {
             });
           }
 
+          if (document.querySelector(`#${AB[0]} .sym`)) {
+
+            document.querySelector(`#${AB[0]} .sym`).style.stroke = (AB[1] > parseFloat(P24[0][0]))? `#519c58`: `#e3415d`;
+
+            document.querySelector(`#${AB[0]} .sym`).setAttribute(`d`, AB[1] > parseFloat(P24[0][0])? `M4 24 12 12 20 24`: `M4 12 12 24 20 12`);
+          }
+
           if (document.querySelector(`#${AB[0]} #MOD`)) document.querySelectorAll(`#${AB[0]} #MOD`).forEach( A => {A.innerHTML = `${(((AB[1] - P24[0][0])/AB[1])*100).toFixed(2)}%`;});
 
           if (document.querySelector(`#${AB[0]} #MOD`)) document.querySelectorAll(`#${AB[0]} #MOD`).forEach( A => {A.style.color = (AB[1] > parseFloat(P24[0][0]))? /*`#02ff02`*/ `#519c58`: `#e3415d`;});

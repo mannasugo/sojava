@@ -144,12 +144,22 @@ let Models = {
                 [[`div`, {class: `_gxM _geQ`, style: {}}, 
                   [[`div`, {class: `_gxM _geQ`, style: {width: `${100}%`}}, 
                     [[`a`, {id: ``, href: `javascript:;`, style: {background: `#242471`, color: `#fff`, display: `flex`, [`padding`]: `${2}px ${12}px`, width: `${25}%`}}, 
-                      [[`span`, {}, `Details`], [`div`, {class: `_gZz`}, 
+                      [[`span`, {}, `Quote`], [`div`, {class: `_gZz`}, 
                         [[`svg`, {viewbox: `0 0 24 24`, style: {display: `flex`, height: `${8}px`, [`align-self`]: `end`, margin: `${0} ${-4}px ${4}px`, width: `${8}px`}}, 
                           [[`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 2, d: `M22 10 22 22 10 22`/*`M0 6 12 18 24 6`*/}]]]]]]], []]]]]]], 
-              [`div`, {style: {margin: `${6}px ${12}px`}}, 
-                [[`div`, {class: `_gxM _geQ`}, 
-                  [[`span`, {style: {[`font-family`]: `aspg`, [`font-weight`]: 600}}, `SOJAVA:AUD-USD`]]]]]]]]]]],  
+              [`div`, {style: {margin: `${12}px ${12}px`}}, 
+                [[`div`, {id: `AUD-USD`, class: `_gxM _geQ`}, 
+                  [[`span`, {style: {[`font-family`]: `aspg`, [`font-weight`]: 600}}, `SOJAVA:AUD-USD`], 
+                  [`div`, {class: `_gZz _gxM`}, 
+                    [[`span`, {id: `COST`}, ``],
+                    [`svg`, {class: ``, viewbox: `0 0 24 24`, style: {height: `${10}px`, [`margin-left`]: `${10}px`, width: `${10}px`}}, 
+                      [[`path`, {class: `sym`, fill: `none`, stroke: `#fff`, [`stroke-width`]: 2, d: ``}]]], 
+                    [`span`, {id: `MOD`}, ``]]]]], 
+                [`div`, {class: `_gxM _geQ`, style: {margin: `${8}px ${0}`, width: `${100}%`}}, 
+                  [[`a`, {class: `_geQ`, href: `/trade/AUD-USD`, style: {background: `#00ff001a`, border: `${1}px solid lime`, color: `#fff`, display: `flex`, [`justify-content`]: `center`, [`padding`]: `${2}px ${12}px`, [`text-align`]: `center`, width: `${100}%`}}, 
+                    [[`span`, {}, `Trade AUD-USD`], [`div`, {class: ``}, 
+                      [[`svg`, {viewbox: `0 0 24 24`, style: {display: `flex`, height: `${10}px`, [`align-self`]: `end`, margin: `${0} ${4}px ${4}px`, width: `${10}px`}}, 
+                        [[`path`, {fill: `none`, stroke: `#fff`, [`stroke-width`]: 2, d: `M10 2 22 2 22 14 M12 12 22 2`}]]]]]]]]]]]]]]]]],  
         [`div`, {style: {background: `#000`, [`border-top`]: `${1}px solid #6a6a6a`, bottom: 0, height: `${30}px`, padding: `${0}px ${12}px`, position: `absolute`, width: `${100}%`, [`z-index`]: 11}}, 
           [[`div`, {class: `_gxM _geQ`}, 
             [[`div`, {class: `_eYG`}], 
@@ -417,9 +427,8 @@ let Models = {
 
       Tools.typen(Clients.faveplots)[fave].forEach(b => {
 
-                DOM2.push([`div`, {id: `${fave}-${b}`, class: `_gxM _geQ`, style: {[`align-items`]: `baseline`, [`margin-left`]: `${12}px`}}, 
-                    [
-                        [`a`, {href: `/trade/${fave}_${b}`, style: {color: `#fff`, [`font-family`]: `insvg`, [`letter-spacing`]: `${.88}px`, [`white-space`]: `nowrap`}}, `${fave}/${b}`],
+        DOM2.push([`div`, {id: `${fave}-${b}`, class: `_gxM _geQ`, style: {[`align-items`]: `baseline`, [`margin-left`]: `${12}px`}}, 
+          [[`a`, {href: `/trade/${fave}_${b}`, style: {color: `#fff`, [`font-family`]: `taa`, [`letter-spacing`]: `${.88}px`, [`white-space`]: `nowrap`}}, `${fave}/${b}`],
                         [`span`, {id: `COST`, style: {[`letter-spacing`]: `${.65}px`, [`font-family`]: `insvg`, [`font-size`]: `${10.48}px`, [`margin`]: `${0}px ${6}px ${0}px`}}, /*`${parseFloat(Tools.typen(Clients.plot)[`${fave}-${b}`][0]).toLocaleString()}`*/],
                         [`span`, {id: `MOD`, style: {[`letter-spacing`]: `${.65}px`, [`font-family`]: `insvg`, [`font-size`]: `${10.48}px`}}, ``]]]);
       });
@@ -428,7 +437,7 @@ let Models = {
                 [[`div`, {class: `_gxM _geQ`, style: {[`align-items`]: `baseline`, [`ltter-spacing`]: 0, padding: `${2}px ${12}px`}}, 
                     [
                         [`img`, {src: `/wa/get/svg/${Constants.SVG[fave]}.svg`, style: {[`align-self`]: `center`, [`height`]: `${12}px`, [`width`]: `${12}px`}}],
-                        [`span`, {style: {[`font-family`]: `insvg`, [`margin-left`]: `${10}px`}}, fave], 
+                        [`span`, {style: {[`font-family`]: `taa`, [`margin-left`]: `${10}px`}}, fave], 
                         [`div`, {class: `_gxM`}, DOM2]]]]]);
     }
 
@@ -792,7 +801,7 @@ let Models = {
 
       let AY = (Tools.yScale([RH/CAV, HL[0]])[0]*16 + Tools.yScale([RH/CAV, HL[0]])[1]) - Tools.yScale([RH/CAV, HL[0]])[0]*A;
 
-      SVG[4].push([`text`, {x: 20, y: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + 4, fill: `#fff`, style: {[`font-family`]: `intext`, [`font-size`]: `${11.88}px`, [`letter-spacing`]: `${.25}px`}}, `${AY}`]);
+      SVG[4].push([`text`, {x: 20, y: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + 4, fill: `#fff`, style: {[`font-family`]: `intext`, [`font-size`]: `${10.88}px`, [`letter-spacing`]: `${.25}px`}}, `${AY}`]);
                 
       SVG[1].push([`line`, {style: {visibility: (.15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) > .70*Y)? `collapse`: `visible`}, x1: 0, x2: 4000, y1: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5, y2: .15*Y + ((HL[0] - (AY))*.35*Y)/(HL[0] - HL[HL.length - 1]) + .5, stroke: `#1e1e1e`, [`stroke-dasharray`]: 0, [`stroke-width`]: 1}]);      
         
